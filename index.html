@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Assistente de Preços — Apartamentos em Garopaba</title>
+  <title>Assistente de Preços — Imóveis em Garopaba</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -18,6 +18,9 @@
       --primary-light: #E6F2F3;
       --accent: #D96B43;
       --accent-soft: #FDF0EB;
+      --gold-soft: #FEF8EA;
+      --gold-border: #EED9A4;
+      --gold-text: #7A5410;
       --green: #1B7A56;
       --green-soft: #E9F7F1;
       --whatsapp: #25D366;
@@ -33,11 +36,7 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html {
-      scroll-behavior: smooth;
-      -webkit-tap-highlight-color: transparent;
-    }
+    html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
 
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -95,7 +94,7 @@
     .hero-sub {
       font-size: 14px;
       color: rgba(255,255,255,0.9);
-      max-width: 560px;
+      max-width: 590px;
     }
 
     /* Tabs */
@@ -165,6 +164,7 @@
     .progress-actions {
       display: flex;
       gap: 6px;
+      flex-shrink: 0;
     }
     .mini-btn {
       border: 1px solid var(--border);
@@ -206,9 +206,7 @@
       align-items: flex-start;
       animation: fadeSlide 0.28s ease-out;
     }
-    .msg-row.user {
-      justify-content: flex-end;
-    }
+    .msg-row.user { justify-content: flex-end; }
     @keyframes fadeSlide {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
@@ -275,6 +273,14 @@
       background: var(--primary-light);
       border-color: #B8DCE0;
     }
+    .quick-box.house-box {
+      grid-column: 1 / -1;
+      background: var(--gold-soft);
+      border-color: var(--gold-border);
+    }
+    .quick-box.house-box .quick-box-title {
+      color: var(--gold-text);
+    }
     .quick-box-title {
       font-size: 11px;
       font-weight: 700;
@@ -292,6 +298,12 @@
       margin-top: 3px;
     }
     .quick-box-line strong { font-weight: 700; color: var(--primary-dark); }
+    .house-mini-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 14px;
+      margin-top: 4px;
+    }
 
     .callout-pill {
       margin-top: 10px;
@@ -497,10 +509,17 @@
       margin-bottom: 16px;
       background: #FFFFFF;
     }
+    .unit-block.house-unit {
+      border: 1.5px solid var(--gold-border);
+    }
     .unit-block-head {
       background: linear-gradient(90deg, var(--primary-light), #F5FAF9);
       padding: 12px 14px;
       border-bottom: 1px solid #D2E7E9;
+    }
+    .unit-block.house-unit .unit-block-head {
+      background: linear-gradient(90deg, var(--gold-soft), #FFFDF7);
+      border-bottom: 1px solid var(--gold-border);
     }
     .unit-block-title {
       font-size: 16px;
@@ -512,6 +531,7 @@
       flex-wrap: wrap;
       gap: 6px;
     }
+    .unit-block.house-unit .unit-block-title { color: var(--gold-text); }
     .tier-badge {
       font-size: 11.5px;
       font-weight: 700;
@@ -520,10 +540,23 @@
       padding: 3px 9px;
       border-radius: 999px;
     }
+    .unit-block.house-unit .tier-badge {
+      background: #B47B1B;
+    }
     .unit-meta {
       font-size: 12.5px;
       color: var(--text-muted);
       margin-top: 4px;
+    }
+    .unit-banner-note {
+      font-size: 12px;
+      background: rgba(255,255,255,0.78);
+      border: 1px dashed var(--gold-border);
+      color: var(--gold-text);
+      padding: 6px 9px;
+      border-radius: 8px;
+      margin-top: 7px;
+      font-weight: 600;
     }
 
     .price-table {
@@ -866,7 +899,7 @@
 
     @media (max-width: 480px) {
       .hero-title { font-size: 21px; }
-      .quick-grid, .chip-grid, .rev-grid, .sim-select-row, .sim-output { grid-template-columns: 1fr; }
+      .quick-grid, .chip-grid, .rev-grid, .sim-select-row, .sim-output, .house-mini-grid { grid-template-columns: 1fr; }
       .bubble { max-width: 92%; font-size: 14.5px; }
       .price-table th, .price-table td { padding: 8px 7px; font-size: 12.5px; }
       .price-gross { font-size: 13.5px; }
@@ -885,8 +918,8 @@
   <header class="hero-header">
     <div class="container">
       <div class="hero-badge">🌊 Pesquisa Real · Airbnb &amp; Booking · Garopaba/SC</div>
-      <h1 class="hero-title">Guia &amp; Assistente de Preços dos Apartamentos</h1>
-      <p class="hero-sub">3 apartamentos para 6 pessoas no Centro &amp; Rua Manoel Álvaro de Araújo, 201 — personalize os valores em 2 minutos.</p>
+      <h1 class="hero-title">Guia &amp; Assistente de Preços — Garopaba</h1>
+      <p class="hero-sub">3 apartamentos (Centro &amp; Rua Manoel Álvaro de Araújo, 201) + 4ª opção como <strong>Casa Inteira</strong> (os 2 da beira-mar juntos) — personalize tudo em ~3 minutos.</p>
     </div>
   </header>
 
@@ -928,14 +961,14 @@
         <h3>📍 Por que a Rua Manoel Araújo, 201 é um diferencial raro</h3>
         <p>Fica no miolo do <strong>Centro Histórico de Garopaba</strong>, colada à faixa de areia da <strong>Praia Central</strong>, ao lado da Casa de Cultura (nº 200/203), Praça 21 de Abril e restaurantes tradicionais — permitindo fazer tudo a pé.</p>
         <div class="callout-pill">
-          🔥 No levantamento de hoje, <strong>96% dos imóveis centrais já estão esgotados para o Réveillon</strong> no Booking.com e restavam apenas 4 apartamentos de 5 noites no mapa central do Airbnb. Imóveis realmente beira-mar no Centro sustentam um prêmio de <strong>15% a 30%</strong> sobre unidades a 2–4 quadras do mar.
+          🔥 <strong>Vantagem dupla (Casa Inteira ou 2 Apartamentos):</strong> poder anunciar os dois imóveis da Manoel Araújo, 201 separados (6 + 6 pessoas) <em>ou</em> juntos como <strong>Casa Inteira beira-mar (10–14 pessoas)</strong> permite atender grandes famílias nas datas de pico (onde 96% do Centro já está esgotado) e manter alta ocupação no resto do ano!
         </div>
       </div>
 
       <div class="section-card">
         <h3>🧮 Simulador: quanto cai líquido na conta?</h3>
         <p style="font-size:13.5px; color:var(--text-muted); margin-bottom:10px;">
-          No Brasil, o <strong>Airbnb desconta 16%</strong> direto do anfitrião (tarifa única) e o <strong>Booking.com cobra 15%</strong> (ou 18% no Preferencial + eventuais descontos Genius). Teste qualquer diária abaixo:
+          Teste tanto a diária de um apartamento quanto a da <strong>Casa Inteira</strong> (até R$ 6.000/noite). No Brasil, o Airbnb desconta <strong>16%</strong> direto do anfitrião e o Booking.com cobra <strong>15% a 18%</strong>:
         </p>
 
         <div class="sim-control">
@@ -943,7 +976,7 @@
             <span>Diária anunciada ao hóspede</span>
             <span class="sim-val" id="sim-rate-label">R$ 1.400</span>
           </div>
-          <input type="range" id="sim-rate" min="350" max="3000" step="50" value="1400" oninput="updateSimulator()" />
+          <input type="range" id="sim-rate" min="350" max="6000" step="50" value="1400" oninput="updateSimulator()" />
         </div>
 
         <div class="sim-control">
@@ -994,14 +1027,14 @@
           </div>
         </div>
         <p style="font-size:12px; color:var(--text-muted); margin-top:8px;">
-          * Valores de diárias antes da taxa de limpeza (em Garopaba costuma ser R$ 220 a R$ 350 por estadia, repassada à faxina/lavanderia).
+          * Valores de diárias antes da taxa de limpeza (em Garopaba costuma ser R$ 220–R$ 350 por apê ou R$ 450–R$ 550 para a Casa Inteira).
         </p>
       </div>
 
       <div class="section-card">
-        <h3>🔎 Anúncios Reais Pesquisados (6 pessoas · Centro)</h3>
+        <h3>🔎 Anúncios Reais Pesquisados (Centro de Garopaba)</h3>
         <p style="font-size:13.5px; color:var(--text-muted);">
-          Valores efetivos por noite (com taxas inclusas) coletados em dezembro/2026 no Airbnb Brasil e Booking.com:
+          Valores efetivos por noite (com taxas inclusas) coletados em dezembro/2026 no Airbnb Brasil e Booking.com para apartamentos de 6 pessoas (além de referências de casas/combos maiores):
         </p>
         <div class="filter-pills" id="comp-pills">
           <button class="filter-pill active" onclick="renderComps('reveillon', this)">🎆 Réveillon</button>
@@ -1013,19 +1046,22 @@
       </div>
 
       <div class="section-card">
-        <h3>💡 4 Dicas de Ouro para a Estreia</h3>
+        <h3>💡 5 Dicas de Ouro para a Estreia</h3>
         <div class="tip-list" style="margin-bottom:0;">
           <div class="tip-item">
-            <strong>1. Cuidado com o desconto de 20% de "Novo Anúncio" no Airbnb:</strong> ele se aplica automaticamente às 3 primeiras reservas. Não deixe esse desconto ativo sobre o preço final do Réveillon (senão vende barato demais) — use-o em datas pré-Natal ou ajuste a tarifa base antes.
+            <strong>1. Anúncios vinculados (Casa Inteira + 2 Apartamentos):</strong> no Airbnb existe o recurso nativo de <em>vincular calendários</em> (anúncio pai + filhos). Quando a Casa Inteira é reservada, os 2 apartamentos bloqueiam automaticamente — e se 1 apartamento reservar, a Casa Inteira bloqueia na hora.
           </div>
           <div class="tip-item">
-            <strong>2. Aproveite ter 2 apartamentos na Manoel Araújo 201:</strong> dá para lançar um com preço um pouco mais competitivo para conquistar as primeiras notas 5 estrelas rápido e o outro ~10–15% acima para testar o teto do mercado.
+            <strong>2. Cuidado com o desconto de 20% de "Novo Anúncio" no Airbnb:</strong> ele se aplica automaticamente às 3 primeiras reservas. Não deixe esse desconto ativo sobre o preço final do Réveillon (senão vende barato demais) — use-o em datas pré-Natal ou ajuste a tarifa base antes.
           </div>
           <div class="tip-item">
-            <strong>3. Truque para a Baixa Temporada (Maio a Setembro):</strong> configure a tarifa base para <strong>até 4 pessoas</strong> + adicional de R$ 70–R$ 100/noite por hóspede extra. No inverno e na temporada de Baleia-Franca (ago–set), a maioria viaja em 2 a 4 pessoas.
+            <strong>3. Casa Inteira no pico, apartamentos separados no resto do ano:</strong> em Réveillon, Carnaval e pico de Janeiro, grandes famílias disputam casas beira-mar no Centro. Fora do pico (março a novembro), os apartamentos separados de 6 pessoas alugam muito mais fácil.
           </div>
           <div class="tip-item">
-            <strong>4. Se anunciar no Airbnb e Booking juntos:</strong> sincronize os calendários (iCal ou gestor de canais) para nunca dar reserva duplicada no verão, e lembre que o programa Genius da Booking sai do bolso do proprietário.
+            <strong>4. Truque para a Baixa Temporada (Maio a Setembro):</strong> configure a tarifa base dos apartamentos para <strong>até 4 pessoas</strong> + adicional de R$ 70–R$ 100/noite por hóspede extra. No inverno e na temporada de Baleia-Franca (ago–set), a maioria viaja em 2 a 4 pessoas.
+          </div>
+          <div class="tip-item">
+            <strong>5. Se anunciar no Airbnb e Booking juntos:</strong> sincronize os calendários (iCal ou gestor de canais) para nunca dar reserva duplicada — especialmente importante quando a Casa Inteira e os 2 apartamentos compartilham o mesmo prédio!
           </div>
         </div>
       </div>
@@ -1041,10 +1077,11 @@ const COMPS_DATA = {
     { plat: 'Booking', name: 'Apartamento familiar (0,7 km do centro)', meta: '2 quartos · 2 banheiros · 5 noites (28/12–02/01)', price: 1275, total: 'R$ 6.375 / 5n' },
     { plat: 'Airbnb', name: 'Apto 101 2D condomínio c/ piscina (Centro)', meta: '2 quartos · piscina · mínimo 7 noites', price: 1585, total: '~R$ 11.094 / 7n' },
     { plat: 'Airbnb', name: 'Apartamento Beira-Mar (próx. Praça Ivo Silveira)', meta: '1 quarto · 6 hósp. · acesso à praia · 5 noites', price: 1600, total: 'R$ 8.000 / 5n' },
-    { plat: 'Booking', name: 'Pousada Brisa Ferrugem (Apto Deluxe 70 m²)', meta: '2 quartos · 5 km do centro · nota 8,5 · 5 noites', price: 1725, total: 'R$ 8.624 / 5n' },
     { plat: 'Airbnb', name: 'Apartamento no Coração de Garopaba (Centro)', meta: '3 quartos · 3 banheiros · mínimo 7 noites', price: 2232, total: '~R$ 15.624 / 7n' },
+    { plat: 'Booking', name: 'Residencial Dilma Correia (2 aptos juntos · 300 m)', meta: '4 quartos · 2 banheiros · combo 2 unidades · 5n', price: 2872, total: 'R$ 14.360 / 5n' },
     { plat: 'Airbnb', name: 'Solar de Garopaba Apto 201 (2 quadras do mar)', meta: '3 quartos · varanda gourmet · 5 noites', price: 2994, total: 'R$ 14.970 / 5n' },
-    { plat: 'Airbnb', name: 'Sobrado alto padrão no Centro (3 quartos)', meta: '3 quartos · condomínio alto padrão · mín. 7 noites', price: 3000, total: '~R$ 21.000 / 7n' }
+    { plat: 'Airbnb', name: 'Sobrado alto padrão no Centro (3 quartos)', meta: '3 quartos · condomínio alto padrão · mín. 7 noites', price: 3000, total: '~R$ 21.000 / 7n' },
+    { plat: 'Booking', name: 'Casa Vista Mar / Lagoa (referência casa exclusiva)', meta: 'Teto de referência casa exclusiva na virada · 5n', price: 5000, total: 'R$ 25.000 / 5n' }
   ],
   janeiro: [
     { plat: 'Booking', name: 'Apto térreo c/ ar e 2 suítes (50 m do centro)', meta: '2 suítes · nota 8,2 · 11–16/01 (5 noites)', price: 840, total: 'R$ 4.200 / 5n' },
@@ -1065,8 +1102,8 @@ const COMPS_DATA = {
     { plat: 'Booking', name: 'Solar de Garopaba Duplex (0,6 km)', meta: '3 quartos · 80 m² · nota 10 (21 aval.)', price: 1372, total: 'R$ 6.860 / 5n' },
     { plat: 'Airbnb', name: 'Apto 3 a 1 quadra do mar (Superhost)', meta: '2 quartos · ★ 4,79 (87 avaliações)', price: 1413, total: 'R$ 7.063 / 5n' },
     { plat: 'Booking', name: 'Condomínio Brises Downtown (50 m do centro)', meta: '2 quartos · piscina · 5 noites', price: 1460, total: 'R$ 7.300 / 5n' },
-    { plat: 'Airbnb', name: 'Apto 203 2D condomínio c/ piscina (Centro)', meta: '2 quartos · piscina · Preferido dos hóspedes', price: 1531, total: '~R$ 7.656 / 5n' },
-    { plat: 'Airbnb', name: 'Apartamento 4 a poucos passos do mar', meta: '3 quartos · Beira-mar · Superhost (83 aval.)', price: 1990, total: 'R$ 9.948 / 5n' }
+    { plat: 'Airbnb', name: 'Apartamento 4 a poucos passos do mar', meta: '3 quartos · Beira-mar · Superhost (83 aval.)', price: 1990, total: 'R$ 9.948 / 5n' },
+    { plat: 'Airbnb', name: 'Sobrado alto padrão no Centro (3 quartos)', meta: 'Condomínio alto padrão · até 8 hóspedes · 5n', price: 3140, total: '~R$ 15.702 / 5n' }
   ],
   baixa: [
     { plat: 'Booking', name: 'Condomínio Jardins (0,7 km do centro)', meta: '2 quartos · 85 m² · nota 9,3 · FDS Maio (3n)', price: 329, total: 'R$ 987 / 3n' },
@@ -1081,33 +1118,54 @@ const COMPS_DATA = {
   ]
 };
 
-const AMENITIES = [
+const APT_AMENITIES = [
   { id: 'sea_front', label: '🌊 Vista mar frontal', weightBeira: 0.12, weightCentro: 0.08 },
   { id: 'sea_partial', label: '🌅 Vista mar lateral/parcial', weightBeira: 0.05, weightCentro: 0.05 },
   { id: 'bbq', label: '🥩 Sacada c/ churrasqueira', weightBeira: 0.04, weightCentro: 0.04 },
   { id: 'ac_all', label: '❄️ Ar em todos os quartos', weightBeira: 0.03, weightCentro: 0.03 },
   { id: 'garage_1', label: '🚗 1 vaga de garagem', weightBeira: 0.02, weightCentro: 0.02 },
   { id: 'garage_2', label: '🚗🚗 2 vagas de garagem', weightBeira: 0.05, weightCentro: 0.05 },
-  { id: 'pool', label: '🏊 Piscina no prédio', weightBeira: 0.06, weightCentro: 0.06 },
+  { id: 'pool', label: '🏊 Piscina', weightBeira: 0.06, weightCentro: 0.06 },
   { id: 'new_high', label: '✨ Acabamento / móveis novos', weightBeira: 0.04, weightCentro: 0.04 },
   { id: 'laundry', label: '🧺 Máquina de lavar', weightBeira: 0.01, weightCentro: 0.01 },
   { id: 'pet', label: '🐾 Aceita pet', weightBeira: 0.02, weightCentro: 0.02 }
 ];
 
+const HOUSE_AMENITIES = [
+  { id: 'sea_front', label: '🌊 Vista mar frontal', weight: 0.05 },
+  { id: 'sea_partial', label: '🌅 Vista mar lateral/parcial', weight: 0.02 },
+  { id: 'bbq_large', label: '🥩 Área gourmet / churrasqueira p/ grupo', weight: 0.04 },
+  { id: 'yard', label: '🌿 Pátio / quintal privativo', weight: 0.03 },
+  { id: 'two_kitchens', label: '🍳 2 cozinhas completas', weight: 0.02 },
+  { id: 'ac_all', label: '❄️ Ar em todos os quartos', weight: 0.03 },
+  { id: 'garage_2', label: '🚗🚗 2 vagas de garagem', weight: 0.01 },
+  { id: 'garage_3plus', label: '🚗🚗🚗 3 ou mais vagas de garagem', weight: 0.04 },
+  { id: 'pool', label: '🏊 Piscina privativa / compartilhada', weight: 0.05 },
+  { id: 'new_high', label: '✨ Acabamento / móveis novos', weight: 0.02 },
+  { id: 'pet', label: '🐾 Aceita pet', weight: 0.02 }
+];
+
 // ==================== CONVERSATION STATE ====================
-const STORAGE_KEY = 'garopaba_assistente_v1';
+const STORAGE_KEY = 'garopaba_assistente_v2';
 
 let state = {
   stepIndex: 0,
-  history: [], // snapshots for Back button
-  beiraSame: null, // true = 2 units share profile, false = separate
-  units: [], // array of unit profile objects
+  history: [],
+  beiraSame: null,
+  units: [], // individual apt profiles + 4th whole-house profile
   strategy: {
+    houseMode: null,
+    houseModeLabel: '',
     reveillonMin: null,
+    reveillonMinLabel: '',
     priority: null,
+    priorityLabel: '',
     management: null,
+    managementLabel: '',
     platforms: null,
+    platformsLabel: '',
     cleaning: null,
+    cleaningLabel: '',
     finalNote: ''
   },
   completed: false
@@ -1116,30 +1174,60 @@ let state = {
 let currentSteps = [];
 let selectedAmenities = new Set();
 
+function getUnitDefs() {
+  const baseDefs = state.beiraSame === false
+    ? [
+        { key: 'beira1', name: 'Apto 1 — Beira-Mar (Manoel Araújo 201)', isBeira: true, isHouse: false, count: 1 },
+        { key: 'beira2', name: 'Apto 2 — Beira-Mar (Manoel Araújo 201)', isBeira: true, isHouse: false, count: 1 }
+      ]
+    : [
+        { key: 'beira_par', name: '2 Aptos Beira-Mar (Manoel Araújo 201)', isBeira: true, isHouse: false, count: 2 }
+      ];
+
+  // 4th listing: Casa Inteira (Manoel Araújo 201 — os 2 juntos)
+  baseDefs.push({
+    key: 'casa_inteira',
+    name: '🏡 Casa Inteira — Manoel Araújo 201 (os 2 juntos)',
+    isBeira: true,
+    isHouse: true,
+    count: 1
+  });
+
+  // 3rd apartment: Centro (não beira-mar)
+  baseDefs.push({
+    key: 'centro',
+    name: 'Apto do Centro (não beira-mar)',
+    isBeira: false,
+    isHouse: false,
+    count: 1
+  });
+
+  return baseDefs;
+}
+
 function buildSteps() {
   const steps = [
     { id: 'welcome', label: 'Boas-vindas e visão geral' },
-    { id: 'beira_same', label: 'Sobre os 2 apês da Rua Manoel Araújo 201' }
+    { id: 'beira_same', label: 'Sobre os 2 apês da Manoel Araújo 201' }
   ];
 
-  const unitDefs = state.beiraSame === false
-    ? [
-        { key: 'beira1', name: 'Apto 1 — Beira-Mar (Manoel Araújo 201)', isBeira: true, count: 1 },
-        { key: 'beira2', name: 'Apto 2 — Beira-Mar (Manoel Araújo 201)', isBeira: true, count: 1 },
-        { key: 'centro', name: 'Apto 3 — Centro (não beira-mar)', isBeira: false, count: 1 }
-      ]
-    : [
-        { key: 'beira_par', name: '2 Aptos Beira-Mar (Manoel Araújo 201)', isBeira: true, count: 2 },
-        { key: 'centro', name: 'Apto do Centro (não beira-mar)', isBeira: false, count: 1 }
-      ];
-
+  const unitDefs = getUnitDefs();
   unitDefs.forEach((u, idx) => {
-    steps.push({ id: `u_${idx}_rooms`, unitIdx: idx, unitDef: u, kind: 'rooms', label: `${u.name} · Quartos` });
-    steps.push({ id: `u_${idx}_beds`, unitIdx: idx, unitDef: u, kind: 'beds', label: `${u.name} · Camas` });
-    steps.push({ id: `u_${idx}_amenities`, unitIdx: idx, unitDef: u, kind: 'amenities', label: `${u.name} · Diferenciais` });
-    steps.push({ id: `u_${idx}_note`, unitIdx: idx, unitDef: u, kind: 'note', label: `${u.name} · Detalhes` });
+    if (u.isHouse) {
+      steps.push({ id: `u_${idx}_capacity`, unitIdx: idx, unitDef: u, kind: 'house_capacity', label: 'Casa Inteira · Hóspedes' });
+      steps.push({ id: `u_${idx}_rooms`, unitIdx: idx, unitDef: u, kind: 'house_rooms', label: 'Casa Inteira · Quartos e Banheiros' });
+      steps.push({ id: `u_${idx}_access`, unitIdx: idx, unitDef: u, kind: 'house_access', label: 'Casa Inteira · Integração' });
+      steps.push({ id: `u_${idx}_amenities`, unitIdx: idx, unitDef: u, kind: 'house_amenities', label: 'Casa Inteira · Diferenciais' });
+      steps.push({ id: `u_${idx}_note`, unitIdx: idx, unitDef: u, kind: 'note', label: 'Casa Inteira · Detalhes' });
+    } else {
+      steps.push({ id: `u_${idx}_rooms`, unitIdx: idx, unitDef: u, kind: 'rooms', label: `${u.name} · Quartos` });
+      steps.push({ id: `u_${idx}_beds`, unitIdx: idx, unitDef: u, kind: 'beds', label: `${u.name} · Camas` });
+      steps.push({ id: `u_${idx}_amenities`, unitIdx: idx, unitDef: u, kind: 'amenities', label: `${u.name} · Diferenciais` });
+      steps.push({ id: `u_${idx}_note`, unitIdx: idx, unitDef: u, kind: 'note', label: `${u.name} · Detalhes` });
+    }
   });
 
+  steps.push({ id: 'strat_house', label: 'Estratégia · Casa Inteira vs. Separados' });
   steps.push({ id: 'strat_rev', label: 'Estratégia · Réveillon' });
   steps.push({ id: 'strat_priority', label: 'Estratégia · Objetivo' });
   steps.push({ id: 'strat_mgmt', label: 'Operação · Gestão' });
@@ -1156,11 +1244,16 @@ function ensureUnit(idx, def) {
       key: def.key,
       name: def.name,
       isBeira: def.isBeira,
+      isHouse: def.isHouse,
       count: def.count,
+      capacity: null,
+      capacityLabel: '',
       rooms: null,
       roomsLabel: '',
       beds: null,
       bedsLabel: '',
+      access: null,
+      accessLabel: '',
       amenities: [],
       note: ''
     };
@@ -1260,11 +1353,11 @@ function scrollToBottom() {
 function updateProgress() {
   currentSteps = buildSteps();
   const total = currentSteps.length - 1;
-  const pct = Math.min(100, Math.max(6, Math.round((state.stepIndex / total) * 100)));
+  const pct = Math.min(100, Math.max(5, Math.round((state.stepIndex / total) * 100)));
   document.getElementById('progress-fill').style.width = pct + '%';
   const cur = currentSteps[Math.min(state.stepIndex, total)];
   document.getElementById('progress-label').textContent =
-    state.completed ? '✅ Concluído · Guia Personalizado' : `${cur.label} (${pct}%)`;
+    state.completed ? '✅ Concluído · Guia Personalizado (4 anúncios)' : `${cur.label} (${pct}%)`;
   document.getElementById('btn-back').disabled = state.history.length === 0;
 }
 
@@ -1279,7 +1372,6 @@ function renderEntireTranscript(withTypingOnLast = false) {
   currentSteps = buildSteps();
   updateProgress();
 
-  // Render past steps cleanly
   for (let i = 0; i < state.stepIndex; i++) {
     const st = currentSteps[i];
     addBotBubble(getBotPromptHtml(st), false);
@@ -1294,7 +1386,7 @@ function renderEntireTranscript(withTypingOnLast = false) {
     setTimeout(() => {
       typingRow.remove();
       showActiveStep(activeStep);
-    }, 420);
+    }, 380);
   } else {
     showActiveStep(activeStep);
   }
@@ -1306,7 +1398,7 @@ function showActiveStep(step) {
     saveState();
     updateProgress();
     addBotBubble(`
-      <p><strong>Prontinho! 🎉</strong> Com base em tudo o que você me contou e nos preços reais de Garopaba no Airbnb e Booking.com, montei abaixo a <strong>tabela personalizada para cada apartamento</strong>.</p>
+      <p><strong>Prontinho! 🎉</strong> Com base em tudo o que você me contou e nos preços reais de Garopaba no Airbnb e Booking.com, montei abaixo a <strong>tabela personalizada para cada apartamento + a opção da Casa Inteira (os 2 da Manoel Araújo juntos)</strong>.</p>
       <p>Dê uma olhada nos valores e, quando quiser, clique no botão verde lá embaixo para enviar todas as suas respostas e sugestões direto pelo <strong>WhatsApp</strong>.</p>
     `, true);
     renderFinalReport();
@@ -1322,33 +1414,42 @@ function showActiveStep(step) {
 function getBotPromptHtml(step) {
   if (step.id === 'welcome') {
     return `
-      <p><strong>Olá! Que alegria ajudar com os seus 3 apartamentos em Garopaba! 🌊</strong></p>
-      <p>Pesquisamos hoje os preços reais no <strong>Airbnb</strong> e no <strong>Booking.com</strong> para apartamentos de 6 pessoas no Centro e no entorno da <strong>Rua Manoel Álvaro de Araújo, 201</strong>. Veja o ponto de partida do mercado:</p>
+      <p><strong>Olá! Que alegria ajudar com os seus imóveis em Garopaba! 🌊</strong></p>
+      <p>Pesquisamos os preços reais no <strong>Airbnb</strong> e no <strong>Booking.com</strong> no Centro e no entorno da <strong>Rua Manoel Álvaro de Araújo, 201</strong> — já incluindo a possibilidade de alugar os 2 da beira-mar tanto <strong>separados</strong> quanto juntos como <strong>Casa Inteira</strong>!</p>
       <div class="quick-grid">
         <div class="quick-box highlight">
-          <div class="quick-box-title">🌊 Beira-Mar (Manoel Araújo 201)</div>
+          <div class="quick-box-title">🌊 Apto Beira-Mar (cada · 6p)</div>
           <div class="quick-box-line"><span>Réveillon</span><strong>R$ 1.900–2.500</strong></div>
           <div class="quick-box-line"><span>Janeiro</span><strong>R$ 1.200–1.600</strong></div>
           <div class="quick-box-line"><span>Carnaval</span><strong>R$ 1.450–1.850</strong></div>
-          <div class="quick-box-line"><span>Baixa (Mai–Set)</span><strong>R$ 480–680</strong></div>
+          <div class="quick-box-line"><span>Baixa</span><strong>R$ 480–680</strong></div>
         </div>
         <div class="quick-box">
-          <div class="quick-box-title">🏘️ Centro (Não Beira-Mar)</div>
+          <div class="quick-box-title">🏘️ Apto Centro (6p)</div>
           <div class="quick-box-line"><span>Réveillon</span><strong>R$ 1.600–2.000</strong></div>
           <div class="quick-box-line"><span>Janeiro</span><strong>R$ 950–1.300</strong></div>
           <div class="quick-box-line"><span>Carnaval</span><strong>R$ 1.200–1.500</strong></div>
-          <div class="quick-box-line"><span>Baixa (Mai–Set)</span><strong>R$ 380–550</strong></div>
+          <div class="quick-box-line"><span>Baixa</span><strong>R$ 380–550</strong></div>
+        </div>
+        <div class="quick-box house-box">
+          <div class="quick-box-title">🏡 4º Anúncio: Casa Inteira — Manoel Araújo 201 (os 2 juntos · 10–14p)</div>
+          <div class="house-mini-grid">
+            <div class="quick-box-line"><span>Réveillon</span><strong>R$ 3.600–4.700</strong></div>
+            <div class="quick-box-line"><span>Janeiro</span><strong>R$ 2.250–3.000</strong></div>
+            <div class="quick-box-line"><span>Carnaval</span><strong>R$ 2.750–3.550</strong></div>
+            <div class="quick-box-line"><span>Baixa</span><strong>R$ 850–1.250</strong></div>
+          </div>
         </div>
       </div>
       <div class="callout-pill">
-        ⚡ Hoje, <strong>96% dos apartamentos no Centro já estão reservados para o Réveillon</strong>! Vamos fazer algumas perguntinhas rápidas (leva ~2 min) para eu calcular o preço exato de cada um dos 3 apartamentos?
+        ⚡ Hoje, <strong>96% dos imóveis centrais já estão reservados para o Réveillon</strong>! Vamos responder algumas perguntinhas rápidas (~3 min) para eu calcular o preço sob medida de cada apartamento e da Casa Inteira?
       </div>
     `;
   }
 
   if (step.id === 'beira_same') {
     return `
-      <p>Primeiro, para poupar o seu tempo: os <strong>dois apartamentos da Rua Manoel Álvaro de Araújo, 201</strong> são bem parecidos entre si ou têm diferenças importantes (por exemplo, um tem vista mar melhor ou mais quartos)?</p>
+      <p>Primeiro, sobre os <strong>dois apartamentos da casa na Rua Manoel Álvaro de Araújo, 201</strong> (quando alugados separados): eles são bem parecidos entre si ou têm diferenças importantes (ex.: um é maior, tem mais quartos ou vista mar melhor)?</p>
     `;
   }
 
@@ -1364,15 +1465,38 @@ function getBotPromptHtml(step) {
     return `<p>Quais destes <strong>diferenciais</strong> existem em <strong>${step.unitDef.name}</strong>? <em>(Pode marcar vários!)</em></p>`;
   }
 
+  if (step.kind === 'house_capacity') {
+    return `<p>Agora vamos configurar o <strong>4º anúncio: 🏡 Casa Inteira na Rua Manoel Araújo, 201</strong> (quando vocês alugarem os dois apartamentos juntos para uma família grande ou grupo)!<br/>Quantas pessoas a <strong>Casa Inteira</strong> acomoda ao todo?</p>`;
+  }
+
+  if (step.kind === 'house_rooms') {
+    return `<p>Somando toda a <strong>Casa Inteira</strong>, quantos <strong>quartos e banheiros</strong> ela tem no total?</p>`;
+  }
+
+  if (step.kind === 'house_access') {
+    return `<p>Como funciona a <strong>circulação entre as duas partes</strong> quando a casa é alugada inteira?</p>`;
+  }
+
+  if (step.kind === 'house_amenities') {
+    return `<p>Quais destes <strong>diferenciais da Casa Inteira</strong> se destacam para um grupo grande? <em>(Pode marcar vários!)</em></p>`;
+  }
+
   if (step.kind === 'note') {
-    const extraHint = step.unitDef.isBeira
-      ? 'Ex.: andar, se tem elevador, distância exata da areia ou algum detalhe especial.'
-      : 'Ex.: quantas quadras fica da praia, nome do prédio/rua ou algum destaque especial.';
+    let extraHint = 'Ex.: quantas quadras fica da praia, nome do prédio/rua ou algum destaque especial.';
+    if (step.unitDef.isHouse) {
+      extraHint = 'Ex.: espaço externo/jardim, se comporta carros grandes na garagem, se aceita pequenos encontros familiares, etc.';
+    } else if (step.unitDef.isBeira) {
+      extraHint = 'Ex.: térreo ou andar superior, vista, distância exata da areia ou algum detalhe especial.';
+    }
     return `<p>Tem mais algum detalhe importante sobre <strong>${step.unitDef.name}</strong>? <em>(${extraHint})</em></p>`;
   }
 
+  if (step.id === 'strat_house') {
+    return `<p>Perfeito! Agora faltam só <strong>6 perguntinhas rápidas sobre a estratégia</strong> de vocês. 🎯</p><p>Na <strong>Rua Manoel Araújo, 201</strong>, como vocês imaginam trabalhar a opção de <strong>Casa Inteira vs. 2 Apartamentos separados</strong>?</p>`;
+  }
+
   if (step.id === 'strat_rev') {
-    return `<p>Ótimo! Agora só faltam <strong>5 perguntinhas rápidas sobre a estratégia</strong> de vocês. 🎯</p><p>Para o <strong>Réveillon</strong>, vocês preferem exigir pacote mínimo de <strong>5 noites</strong> ou <strong>7 noites</strong>?</p>`;
+    return `<p>Para o <strong>Réveillon</strong>, vocês preferem exigir pacote mínimo de <strong>5 noites</strong> ou <strong>7 noites</strong>?</p>`;
   }
 
   if (step.id === 'strat_priority') {
@@ -1388,7 +1512,7 @@ function getBotPromptHtml(step) {
   }
 
   if (step.id === 'strat_clean') {
-    return `<p>Quanto vocês estimam gastar com <strong>faxina + lavanderia</strong> a cada saída de hóspedes (para definir a taxa de limpeza)?</p>`;
+    return `<p>Quanto vocês estimam gastar com <strong>faxina + lavanderia</strong> por estadia de <strong>cada apartamento</strong>? <em>(Para a Casa Inteira eu calculo automaticamente proporcional!)</em></p>`;
   }
 
   if (step.id === 'strat_final') {
@@ -1399,25 +1523,29 @@ function getBotPromptHtml(step) {
 }
 
 function getRecordedAnswerText(step) {
-  if (step.id === 'welcome') return 'Vamos personalizar para os nossos 3 apartamentos!';
+  if (step.id === 'welcome') return 'Vamos personalizar os apartamentos e a Casa Inteira!';
   if (step.id === 'beira_same') return state.beiraSame ? 'Os dois da Manoel Araújo 201 são bem parecidos' : 'Eles são diferentes, quero detalhar cada um';
   if (step.kind) {
     const u = state.units[step.unitIdx];
     if (!u) return '';
-    if (step.kind === 'rooms') return u.roomsLabel;
+    if (step.kind === 'rooms' || step.kind === 'house_rooms') return u.roomsLabel;
     if (step.kind === 'beds') return u.bedsLabel;
-    if (step.kind === 'amenities') {
+    if (step.kind === 'house_capacity') return u.capacityLabel;
+    if (step.kind === 'house_access') return u.accessLabel;
+    if (step.kind === 'amenities' || step.kind === 'house_amenities') {
+      const list = step.kind === 'house_amenities' ? HOUSE_AMENITIES : APT_AMENITIES;
       if (!u.amenities.length) return 'Nenhum diferencial extra marcado';
-      return u.amenities.map(id => (AMENITIES.find(a => a.id === id) || {}).label).filter(Boolean).join(' · ');
+      return u.amenities.map(id => (list.find(a => a.id === id) || {}).label).filter(Boolean).join(' · ');
     }
     if (step.kind === 'note') return u.note ? u.note : 'Sem observações adicionais';
   }
+  if (step.id === 'strat_house') return state.strategy.houseModeLabel;
   if (step.id === 'strat_rev') return state.strategy.reveillonMinLabel;
   if (step.id === 'strat_priority') return state.strategy.priorityLabel;
   if (step.id === 'strat_mgmt') return state.strategy.managementLabel;
   if (step.id === 'strat_plat') return state.strategy.platformsLabel;
   if (step.id === 'strat_clean') return state.strategy.cleaningLabel;
-  if (step.id === 'strat_final') return state.strategy.finalNote ? state.strategy.finalNote : 'Nenhuma dúvida extra — pode gerar a tabela!';
+  if (step.id === 'strat_final') return state.strategy.finalNote ? state.strategy.finalNote : 'Nenhuma dúvida extra — pode gerar as tabelas!';
   return '';
 }
 
@@ -1459,7 +1587,15 @@ function resetConversation() {
     history: [],
     beiraSame: null,
     units: [],
-    strategy: { reveillonMin: null, priority: null, management: null, platforms: null, cleaning: null, finalNote: '' },
+    strategy: {
+      houseMode: null, houseModeLabel: '',
+      reveillonMin: null, reveillonMinLabel: '',
+      priority: null, priorityLabel: '',
+      management: null, managementLabel: '',
+      platforms: null, platformsLabel: '',
+      cleaning: null, cleaningLabel: '',
+      finalNote: ''
+    },
     completed: false
   };
   saveState();
@@ -1484,28 +1620,29 @@ function renderControlsForStep(step) {
     wrap.innerHTML = '<div class="dock-hint">Escolha como quer começar</div>';
     const list = document.createElement('div');
     list.className = 'option-list';
-    list.appendChild(makeBtn('✨ Personalizar preços dos 3 apartamentos', 'Leva cerca de 2 minutos', () => advance(() => {}), true));
+    list.appendChild(makeBtn('✨ Personalizar os apartamentos + Casa Inteira', 'Leva cerca de 3 minutos', () => advance(() => {}), true));
     list.appendChild(makeBtn('📊 Ver primeiro a pesquisa do Airbnb e Booking', 'Anúncios reais + simulador de taxas', () => switchTab('research')));
     wrap.appendChild(list);
   }
 
   else if (step.id === 'beira_same') {
-    wrap.innerHTML = '<div class="dock-hint">Toque na melhor opção</div>';
+    wrap.innerHTML = '<div class="dock-hint">Sobre os 2 apartamentos da Manoel Araújo 201</div>';
     const list = document.createElement('div');
     list.className = 'option-list';
-    list.appendChild(makeBtn('👯 São bem parecidos (mesmo padrão)', 'Respondo 1 vez pelos dois da Rua Manoel Araújo 201', () => advance(() => { state.beiraSame = true; state.units = []; })));
-    list.appendChild(makeBtn('🏠 São diferentes entre si', 'Quero responder separadamente para o Apto 1 e o Apto 2', () => advance(() => { state.beiraSame = false; state.units = []; })));
+    list.appendChild(makeBtn('👯 São bem parecidos (mesmo padrão)', 'Respondo 1 vez pelos dois — depois detalho a Casa Inteira', () => advance(() => { state.beiraSame = true; state.units = []; })));
+    list.appendChild(makeBtn('🏠 São diferentes entre si', 'Quero detalhar o Apto 1, o Apto 2 e a Casa Inteira separadamente', () => advance(() => { state.beiraSame = false; state.units = []; })));
     wrap.appendChild(list);
   }
 
   else if (step.kind === 'rooms') {
-    wrap.innerHTML = '<div class="dock-hint">Quartos e banheiros</div>';
+    wrap.innerHTML = '<div class="dock-hint">Quartos e banheiros do apartamento</div>';
     const list = document.createElement('div');
     list.className = 'option-list';
     const opts = [
       { id: '2q1b', t: '2 quartos + 1 banheiro', s: 'Configuração compacta para 6 pessoas' },
       { id: '2q2b', t: '2 quartos + 2 banheiros (1 ou 2 suítes)', s: 'Mais conforto para 6 hóspedes' },
-      { id: '3q2b', t: '3 quartos + 2 ou mais banheiros', s: 'Configuração premium mais disputada por famílias' }
+      { id: '3q2b', t: '3 quartos + 2 banheiros', s: 'Muito procurado por famílias' },
+      { id: '3q3b', t: '3 quartos + 3 ou mais banheiros (suítes)', s: 'Configuração premium mais disputada' }
     ];
     opts.forEach(o => {
       list.appendChild(makeBtn(o.t, o.s, () => advance(() => {
@@ -1536,33 +1673,91 @@ function renderControlsForStep(step) {
     wrap.appendChild(list);
   }
 
-  else if (step.kind === 'amenities') {
+  else if (step.kind === 'house_capacity') {
+    wrap.innerHTML = '<div class="dock-hint">Capacidade total da Casa Inteira</div>';
+    const list = document.createElement('div');
+    list.className = 'option-list';
+    const opts = [
+      { id: '10p', t: '👨‍👩‍👧‍👦 Até 10 pessoas', s: 'Ideal para duas famílias com folga' },
+      { id: '12p', t: '👨‍👩‍👧‍👦 Até 12 pessoas (6 + 6)', s: 'Soma exata dos dois apartamentos' },
+      { id: '14p', t: '🎉 13 a 14+ pessoas', s: 'Capacidade extra (colchões / sofás-cama adicionais)' }
+    ];
+    opts.forEach(o => {
+      list.appendChild(makeBtn(o.t, o.s, () => advance(() => {
+        const u = ensureUnit(step.unitIdx, step.unitDef);
+        u.capacity = o.id;
+        u.capacityLabel = o.t;
+      })));
+    });
+    wrap.appendChild(list);
+  }
+
+  else if (step.kind === 'house_rooms') {
+    wrap.innerHTML = '<div class="dock-hint">Total de quartos e banheiros da Casa Inteira</div>';
+    const list = document.createElement('div');
+    list.className = 'option-list';
+    const opts = [
+      { id: '4q2b', t: '4 quartos + 2 ou 3 banheiros', s: 'Soma típica de dois apartamentos de 2 quartos' },
+      { id: '4q4b', t: '4 quartos + 4 ou mais banheiros (suítes)', s: 'Excelente conforto para 2–3 casais + filhos' },
+      { id: '5q3b', t: '5 quartos + 3 ou 4 banheiros', s: 'Casa grande muito rara no Centro beira-mar' },
+      { id: '5q5b', t: '5 quartos + 5 ou mais banheiros', s: 'Padrão alto de conforto para grandes grupos' },
+      { id: '6q4b', t: '6 ou mais quartos + 4 ou mais banheiros', s: 'Casa de grande porte — raríssima na Praia Central' }
+    ];
+    opts.forEach(o => {
+      list.appendChild(makeBtn(o.t, o.s, () => advance(() => {
+        const u = ensureUnit(step.unitIdx, step.unitDef);
+        u.rooms = o.id;
+        u.roomsLabel = o.t;
+      })));
+    });
+    wrap.appendChild(list);
+  }
+
+  else if (step.kind === 'house_access') {
+    wrap.innerHTML = '<div class="dock-hint">Integração entre as duas unidades</div>';
+    const list = document.createElement('div');
+    list.className = 'option-list';
+    const opts = [
+      { id: 'internal', t: '🚪 Têm acesso interno que pode ser aberto quando alugam juntos', s: 'Experiência completa de casa integrada (+valorizada)' },
+      { id: 'external', t: '🔑 Apenas acessos externos independentes (mesma casa/terreno)', s: 'Ótimo para 2 famílias que querem privacidade no mesmo endereço' }
+    ];
+    opts.forEach(o => {
+      list.appendChild(makeBtn(o.t, o.s, () => advance(() => {
+        const u = ensureUnit(step.unitIdx, step.unitDef);
+        u.access = o.id;
+        u.accessLabel = o.t;
+      })));
+    });
+    wrap.appendChild(list);
+  }
+
+  else if (step.kind === 'amenities' || step.kind === 'house_amenities') {
+    const isHouse = step.kind === 'house_amenities';
+    const amList = isHouse ? HOUSE_AMENITIES : APT_AMENITIES;
     const existing = ensureUnit(step.unitIdx, step.unitDef).amenities || [];
     selectedAmenities = new Set(existing);
-    wrap.innerHTML = '<div class="dock-hint">Marque tudo o que o apartamento oferece</div>';
+    wrap.innerHTML = `<div class="dock-hint">Marque tudo o que ${isHouse ? 'a Casa Inteira' : 'o apartamento'} oferece</div>`;
     const grid = document.createElement('div');
     grid.className = 'chip-grid';
 
-    AMENITIES.forEach(a => {
-      // Hide sea_front if not beachfront? Keep available just in case high floor has sea view!
+    amList.forEach(a => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'chip-btn' + (selectedAmenities.has(a.id) ? ' selected' : '');
       btn.innerHTML = `<span class="check-box">${selectedAmenities.has(a.id) ? '✓' : ''}</span><span>${a.label}</span>`;
       btn.onclick = () => {
-        // Mutual exclusion for garage_1 vs garage_2 and sea_front vs sea_partial
         if (selectedAmenities.has(a.id)) {
           selectedAmenities.delete(a.id);
         } else {
           if (a.id === 'garage_1') selectedAmenities.delete('garage_2');
-          if (a.id === 'garage_2') selectedAmenities.delete('garage_1');
+          if (a.id === 'garage_2') { selectedAmenities.delete('garage_1'); selectedAmenities.delete('garage_3plus'); }
+          if (a.id === 'garage_3plus') selectedAmenities.delete('garage_2');
           if (a.id === 'sea_front') selectedAmenities.delete('sea_partial');
           if (a.id === 'sea_partial') selectedAmenities.delete('sea_front');
           selectedAmenities.add(a.id);
         }
-        // re-render states
         Array.from(grid.children).forEach((el, i) => {
-          const item = AMENITIES[i];
+          const item = amList[i];
           const on = selectedAmenities.has(item.id);
           el.classList.toggle('selected', on);
           el.querySelector('.check-box').textContent = on ? '✓' : '';
@@ -1581,9 +1776,11 @@ function renderControlsForStep(step) {
     wrap.innerHTML = '<div class="dock-hint">Opcional · escreva se quiser destacar algo</div>';
     const ta = document.createElement('textarea');
     ta.className = 'text-input';
-    ta.placeholder = step.unitDef.isBeira
-      ? 'Ex.: 2º andar com elevador, enxoval novo, fica a 30 metros da areia...'
-      : 'Ex.: Fica a 2 quadras da praia, perto do mercado, bem silencioso...';
+    ta.placeholder = step.unitDef.isHouse
+      ? 'Ex.: Espaço ótimo para 2 famílias, garagem cabe 3 carros, área externa coberta...'
+      : (step.unitDef.isBeira
+        ? 'Ex.: Andar superior com vista, fica a 30 metros da areia, enxoval novo...'
+        : 'Ex.: Fica a 2 quadras da praia, perto do mercado, bem silencioso...');
     ta.value = ensureUnit(step.unitIdx, step.unitDef).note || '';
     wrap.appendChild(ta);
 
@@ -1598,6 +1795,22 @@ function renderControlsForStep(step) {
     wrap.appendChild(row);
   }
 
+  else if (step.id === 'strat_house') {
+    wrap.innerHTML = '<div class="dock-hint">Estratégia Casa Inteira vs. Separados</div>';
+    const list = document.createElement('div');
+    list.className = 'option-list';
+    const opts = [
+      { id: 'peak_house', t: '🏡 Priorizar Casa Inteira no pico (Réveillon, Carnaval, Jan) e separar no resto do ano', s: 'Recomendado · combina alto valor no verão com alta ocupação fora de época' },
+      { id: 'both_linked', t: '🔀 Deixar tudo aberto o ano todo (Casa Inteira + 2 Aptos vinculados)', s: 'Quem reservar primeiro leva — exige vincular os calendários' },
+      { id: 'mostly_sep', t: '🏠 Alugar principalmente separados (Casa Inteira só se pedirem ou em grupos)', s: 'Foco nos 2 apartamentos de 6 pessoas' }
+    ];
+    opts.forEach(o => list.appendChild(makeBtn(o.t, o.s, () => advance(() => {
+      state.strategy.houseMode = o.id;
+      state.strategy.houseModeLabel = o.t;
+    }))));
+    wrap.appendChild(list);
+  }
+
   else if (step.id === 'strat_rev') {
     wrap.innerHTML = '<div class="dock-hint">Pacote mínimo de Réveillon</div>';
     const list = document.createElement('div');
@@ -1605,7 +1818,7 @@ function renderControlsForStep(step) {
     const opts = [
       { id: '5n', t: '5 noites (mais flexível)', s: 'Ótimo para fechar rápido entrando agora em dezembro' },
       { id: '7n', t: '7 noites (pacote tradicional)', s: 'Faturamento maior por reserva, padrão de muitos centrais' },
-      { id: 'mix', t: 'Mix inteligente: 1 apê com 5 noites e os outros com 7', s: 'Recomendado para testar a procura nos 3 imóveis' }
+      { id: 'mix', t: 'Mix inteligente: Casa Inteira / Manoel Araújo com 7 noites e Centro com 5', s: 'Equilibra valor alto na beira-mar e liquidez no Centro' }
     ];
     opts.forEach(o => list.appendChild(makeBtn(o.t, o.s, () => advance(() => {
       state.strategy.reveillonMin = o.id;
@@ -1631,7 +1844,7 @@ function renderControlsForStep(step) {
   }
 
   else if (step.id === 'strat_mgmt') {
-    wrap.innerHTML = '<div class="dock-hint">Administração dos apartamentos</div>';
+    wrap.innerHTML = '<div class="dock-hint">Administração dos imóveis</div>';
     const list = document.createElement('div');
     list.className = 'option-list';
     const opts = [
@@ -1651,7 +1864,7 @@ function renderControlsForStep(step) {
     const list = document.createElement('div');
     list.className = 'option-list';
     const opts = [
-      { id: 'airbnb', t: 'Só Airbnb por enquanto', s: 'Mais simples para começar e evitar choque de calendário' },
+      { id: 'airbnb', t: 'Só Airbnb por enquanto', s: 'Mais simples para vincular Casa Inteira + 2 Aptos sem erro' },
       { id: 'both', t: 'Airbnb + Booking.com', s: 'Mais visibilidade (principalmente para famílias e estrangeiros)' },
       { id: 'all', t: 'Airbnb + Booking + aluguel direto (WhatsApp)', s: 'Máximo alcance e menor comissão nas reservas diretas' }
     ];
@@ -1663,13 +1876,13 @@ function renderControlsForStep(step) {
   }
 
   else if (step.id === 'strat_clean') {
-    wrap.innerHTML = '<div class="dock-hint">Custo de limpeza + lavanderia por estadia</div>';
+    wrap.innerHTML = '<div class="dock-hint">Custo de limpeza + lavanderia por apartamento</div>';
     const list = document.createElement('div');
     list.className = 'option-list';
     const opts = [
-      { id: 220, t: 'Cerca de R$ 200 a R$ 220', s: 'Taxa enxuta, facilita estadias curtas de 2–3 noites' },
-      { id: 270, t: 'Cerca de R$ 250 a R$ 280', s: 'Padrão mais comum no Centro de Garopaba para 6 pessoas' },
-      { id: 330, t: 'Cerca de R$ 300 a R$ 350+', s: 'Ideal para apartamentos maiores de 3 quartos com enxoval completo' }
+      { id: 220, t: 'Cerca de R$ 200 a R$ 220 (Casa Inteira ~R$ 380)', s: 'Taxa enxuta, facilita estadias curtas de 2–3 noites' },
+      { id: 270, t: 'Cerca de R$ 250 a R$ 280 (Casa Inteira ~R$ 470)', s: 'Padrão mais comum no Centro de Garopaba' },
+      { id: 330, t: 'Cerca de R$ 300 a R$ 350+ (Casa Inteira ~R$ 560)', s: 'Ideal para unidades maiores com enxoval completo' }
     ];
     opts.forEach(o => list.appendChild(makeBtn(o.t, o.s, () => advance(() => {
       state.strategy.cleaning = o.id;
@@ -1682,10 +1895,10 @@ function renderControlsForStep(step) {
     wrap.innerHTML = '<div class="dock-hint">Espaço livre para suas dúvidas ou recado</div>';
     const ta = document.createElement('textarea');
     ta.className = 'text-input';
-    ta.placeholder = 'Ex.: Quero saber se vale a pena colocar roupa de cama, tenho dúvida sobre caução, ou já temos um valor mínimo em mente...';
+    ta.placeholder = 'Ex.: Quero saber se vale a pena colocar roupa de cama, tenho dúvida sobre como vincular a Casa Inteira com os 2 apês, ou já temos um valor mínimo em mente...';
     ta.value = state.strategy.finalNote || '';
     wrap.appendChild(ta);
-    wrap.appendChild(makeBtn('✨ Gerar minha tabela personalizada', '', () => advance(() => {
+    wrap.appendChild(makeBtn('✨ Gerar minhas tabelas personalizadas', '', () => advance(() => {
       state.strategy.finalNote = ta.value.trim();
     }), true));
   }
@@ -1694,35 +1907,32 @@ function renderControlsForStep(step) {
 }
 
 // ==================== PRICING ENGINE ====================
-function computeUnitPricing(u) {
-  // Baseline gross nightly rates (for 6 guests, 2q/2b good modern, balanced)
+function computeAptPricing(u) {
   const base = u.isBeira
     ? { rev: 2150, natal: 1500, jan: 1380, carn: 1620, sec: 1050, fer: 1080, med: 780, baixa: 560 }
     : { rev: 1780, natal: 1240, jan: 1120, carn: 1340, sec: 860, fer: 900, med: 640, baixa: 460 };
 
   let mod = 1.0;
-  // Rooms
   if (u.rooms === '2q1b') mod -= 0.07;
-  if (u.rooms === '3q2b') mod += 0.11;
-  // Beds
+  if (u.rooms === '3q2b') mod += 0.09;
+  if (u.rooms === '3q3b') mod += 0.14;
+
   if (u.beds === 'all_beds') mod += 0.03;
   if (u.beds === 'sofa_bed') mod -= 0.04;
-  // Amenities
+
   const ams = new Set(u.amenities || []);
-  AMENITIES.forEach(a => {
+  APT_AMENITIES.forEach(a => {
     if (ams.has(a.id)) mod += (u.isBeira ? a.weightBeira : a.weightCentro);
   });
   if (!ams.has('garage_1') && !ams.has('garage_2')) mod -= 0.04;
   if (!ams.has('ac_all')) mod -= 0.03;
-  // Priority
+
   if (state.strategy.priority === 'fast') mod -= 0.07;
   if (state.strategy.priority === 'premium') mod += 0.07;
 
-  // Reasonable market guardrail
-  mod = Math.max(0.82, Math.min(1.26, mod));
+  mod = Math.max(0.82, Math.min(1.28, mod));
 
   const calc = (v, step = 10) => roundNice(v * mod, step);
-
   const rates = {
     rev: calc(base.rev, 50),
     natal: calc(base.natal, 20),
@@ -1734,64 +1944,116 @@ function computeUnitPricing(u) {
     baixa: calc(base.baixa, 10)
   };
 
-  // Tier badge
   let tier = 'Alto-Médio Padrão';
   if (mod >= 1.13) tier = u.isBeira ? '🌟 Destaque Premium Beira-Mar' : '🌟 Destaque Premium Centro';
   else if (mod <= 0.92) tier = '🔥 Posicionamento Competitivo';
   else if (u.isBeira) tier = '🌊 Beira-Mar · Centro Histórico';
 
-  // Net multiplier (Airbnb 16% host fee; optional cohost 18% of host payout)
   const afterAirbnb = 0.84;
   const cohostFactor = state.strategy.management === 'cohost' ? 0.82 : 1.0;
   const netFactor = afterAirbnb * cohostFactor;
 
-  // Conservative annual projection per single unit (~35% occupancy = 128 nights)
-  const summerGross =
-    6 * rates.rev +
-    4 * rates.natal +
-    20 * rates.jan +
-    5 * rates.carn +
-    17 * rates.sec;
-  const restGross =
-    10 * rates.fer +
-    32 * rates.med +
-    34 * rates.baixa;
+  const summerGross = 6 * rates.rev + 4 * rates.natal + 20 * rates.jan + 5 * rates.carn + 17 * rates.sec;
+  const restGross = 10 * rates.fer + 32 * rates.med + 34 * rates.baixa;
   const annualGross = summerGross + restGross;
 
   return {
-    rates,
-    tier,
-    mod,
-    netFactor,
-    summerGross,
-    summerNet: summerGross * netFactor,
-    annualGross,
-    annualNet: annualGross * netFactor
+    rates, tier, mod, netFactor,
+    summerGross, summerNet: summerGross * netFactor,
+    annualGross, annualNet: annualGross * netFactor
   };
+}
+
+function computeHousePricing(houseUnit, beiraComputedList) {
+  // Base sum of the 2 beachfront apartments on Rua Manoel Araújo 201
+  const sumRates = { rev: 0, natal: 0, jan: 0, carn: 0, sec: 0, fer: 0, med: 0, baixa: 0 };
+  beiraComputedList.forEach(({ u, res }) => {
+    const mult = u.count || 1;
+    Object.keys(sumRates).forEach(k => { sumRates[k] += res.rates[k] * mult; });
+  });
+
+  // House-specific adjustment (rooms, capacity, integration, big-group amenities)
+  let adj = 1.0;
+  if (houseUnit.capacity === '10p') adj -= 0.03;
+  if (houseUnit.capacity === '14p') adj += 0.05;
+
+  if (houseUnit.rooms === '4q2b') adj -= 0.03;
+  if (houseUnit.rooms === '4q4b') adj += 0.02;
+  if (houseUnit.rooms === '5q3b') adj += 0.04;
+  if (houseUnit.rooms === '5q5b') adj += 0.07;
+  if (houseUnit.rooms === '6q4b') adj += 0.10;
+
+  if (houseUnit.access === 'internal') adj += 0.03;
+  if (houseUnit.access === 'external') adj -= 0.02;
+
+  const ams = new Set(houseUnit.amenities || []);
+  let amBoost = 0;
+  HOUSE_AMENITIES.forEach(a => { if (ams.has(a.id)) amBoost += a.weight; });
+  // Cap incremental amenity boost since individual apts already carry core attributes
+  adj += Math.min(0.10, amBoost * 0.55);
+
+  adj = Math.max(0.90, Math.min(1.16, adj));
+
+  // Realistic combo ratio vs booking 2 separate units (peak holds ~96%, off-season ~84% combo discount)
+  const rates = {
+    rev: roundNice(sumRates.rev * 0.96 * adj, 50),
+    natal: roundNice(sumRates.natal * 0.92 * adj, 50),
+    jan: roundNice(sumRates.jan * 0.92 * adj, 50),
+    carn: roundNice(sumRates.carn * 0.93 * adj, 50),
+    sec: roundNice(sumRates.sec * 0.88 * adj, 20),
+    fer: roundNice(sumRates.fer * 0.88 * adj, 20),
+    med: roundNice(sumRates.med * 0.84 * adj, 20),
+    baixa: roundNice(sumRates.baixa * 0.84 * adj, 20)
+  };
+
+  const afterAirbnb = 0.84;
+  const cohostFactor = state.strategy.management === 'cohost' ? 0.82 : 1.0;
+  const netFactor = afterAirbnb * cohostFactor;
+
+  const tier = adj >= 1.06 ? '👑 Casa Beira-Mar Exclusiva' : '🏡 Combo Casa Inteira (2 em 1)';
+
+  return { rates, sumRates, tier, netFactor };
 }
 
 // ==================== RENDER FINAL REPORT ====================
 function renderFinalReport() {
   const area = document.getElementById('result-area');
   const cohostActive = state.strategy.management === 'cohost';
-  const revNights = state.strategy.reveillonMin === '7n' ? 7 : 5;
   const cleanFee = state.strategy.cleaning || 270;
+  const houseCleanFee = roundNice(cleanFee * 1.72, 10);
 
+  // Compute individual apartments first
+  const aptEntries = state.units
+    .filter(u => !u.isHouse)
+    .map(u => ({ u, res: computeAptPricing(u) }));
+
+  const beiraEntries = aptEntries.filter(e => e.u.isBeira);
+  const houseUnit = state.units.find(u => u.isHouse);
+  const houseRes = houseUnit ? computeHousePricing(houseUnit, beiraEntries) : null;
+
+  // Build ordered display list preserving user sequence
+  const displayItems = state.units.map(u => {
+    if (u.isHouse) return { u, res: houseRes };
+    return aptEntries.find(e => e.u.key === u.key);
+  });
+
+  // Conservative annual revenue based on the 3 physical apartments (NO double counting with Casa Inteira!)
   let totalSummerGross = 0, totalSummerNet = 0, totalAnnualGross = 0, totalAnnualNet = 0;
-
-  const computedUnits = state.units.map(u => {
-    const res = computeUnitPricing(u);
+  aptEntries.forEach(({ u, res }) => {
     totalSummerGross += res.summerGross * u.count;
     totalSummerNet += res.summerNet * u.count;
     totalAnnualGross += res.annualGross * u.count;
     totalAnnualNet += res.annualNet * u.count;
-    return { u, res };
   });
 
-  const netColTitle = cohostActive ? 'Líquido est. (pós-Airbnb + 18% gestão)' : 'Líquido est. (pós-Airbnb 16%)';
+  const netColTitle = cohostActive ? 'Líquido est. (pós-Airbnb + 18%)' : 'Líquido est. (pós-Airbnb 16%)';
 
-  let unitsHtml = computedUnits.map(({ u, res }) => {
+  const unitsHtml = displayItems.map(({ u, res }) => {
     const r = res.rates;
+    let revNights = 5;
+    if (state.strategy.reveillonMin === '7n') revNights = 7;
+    if (state.strategy.reveillonMin === 'mix') revNights = u.isBeira ? 7 : 5;
+
     const rows = [
       { p: '🎆 Réveillon', sub: `Pacote ${revNights} noites (${fmtBRL(r.rev * revNights)})`, v: r.rev },
       { p: '🎄 Natal', sub: '22/12 a 27/12 · mín. 4 noites', v: r.natal },
@@ -1803,17 +2065,25 @@ function renderFinalReport() {
       { p: '🐋 Baixa temporada', sub: 'Mai–Set (FDS / Baleia-Franca)', v: r.baixa }
     ];
 
-    const amLabels = (u.amenities || []).map(id => (AMENITIES.find(a => a.id === id) || {}).label).filter(Boolean);
-    const metaParts = [u.roomsLabel, u.bedsLabel, amLabels.slice(0, 4).join(', ')].filter(Boolean);
+    const amCatalog = u.isHouse ? HOUSE_AMENITIES : APT_AMENITIES;
+    const amLabels = (u.amenities || []).map(id => (amCatalog.find(a => a.id === id) || {}).label).filter(Boolean);
+    const metaParts = u.isHouse
+      ? [u.capacityLabel, u.roomsLabel, u.accessLabel, amLabels.slice(0, 3).join(', ')].filter(Boolean)
+      : [u.roomsLabel, u.bedsLabel, amLabels.slice(0, 3).join(', ')].filter(Boolean);
+
+    const houseNoteHtml = u.isHouse
+      ? `<div class="unit-banner-note">🔗 Opção combinada dos 2 apartamentos da Manoel Araújo 201 (calendário vinculado — não acumula com os 2 separados na mesma data). Limpeza sugerida: ${fmtBRL(houseCleanFee)}.</div>`
+      : '';
 
     return `
-      <div class="unit-block">
+      <div class="unit-block ${u.isHouse ? 'house-unit' : ''}">
         <div class="unit-block-head">
           <div class="unit-block-title">
             <span>${escapeHtml(u.name)}</span>
             <span class="tier-badge">${res.tier}</span>
           </div>
           <div class="unit-meta">${escapeHtml(metaParts.join(' · '))}${u.count === 2 ? ' · <strong>Valores por unidade</strong>' : ''}</div>
+          ${houseNoteHtml}
         </div>
         <table class="price-table">
           <thead>
@@ -1839,41 +2109,39 @@ function renderFinalReport() {
 
   // Dynamic tailored tips
   const tips = [];
+
+  tips.push(`<strong>🔗 Calendários vinculados (obrigatório na Manoel Araújo 201):</strong> no Airbnb, crie os 3 anúncios (Apto 1, Apto 2 e Casa Inteira) e ative <em>"Vincular calendários"</em> entre a Casa Inteira e os dois apartamentos. Assim, se a Casa Inteira for reservada, os dois apartamentos bloqueiam automaticamente — e vice-versa — evitando qualquer risco de reserva duplicada.`);
+
+  if (houseRes) {
+    const revN = state.strategy.reveillonMin === '5n' ? 5 : 7;
+    tips.push(`<strong>🏡 Casa Inteira no Réveillon e Carnaval:</strong> um único pacote de ${revN} noites na Casa Inteira gira em torno de <strong>${fmtBRL(houseRes.rates.rev * revN)} bruto</strong> (${fmtBRL(houseRes.rates.rev * revN * houseRes.netFactor)} líquido) — com apenas 1 check-in e 1 limpeza! Fora da alta temporada, alugar os dois separados aumenta bastante a ocupação.`);
+  }
+
   tips.push(`<strong>⚠️ Atenção ao desconto de 20% de "Novo Anúncio" no Airbnb:</strong> não deixe essa promoção ativa no Réveillon sem elevar antes a tarifa base — com 96% do Centro já esgotado, você não precisa queimar preço na virada.`);
 
-  if (state.beiraSame) {
-    const r0 = computedUnits[0].res.rates;
-    tips.push(`<strong>🧪 Teste inteligente nos 2 apês da Manoel Araújo 201:</strong> como são parecidos, você pode anunciar o 1º em <strong>${fmtBRL(roundNice(r0.rev * 0.94, 50))}</strong> (Réveillon) / <strong>${fmtBRL(roundNice(r0.jan * 0.94, 10))}</strong> (Jan) para fechar rápido e ganhar avaliações 5★, e o 2º em <strong>${fmtBRL(roundNice(r0.rev * 1.08, 50))}</strong> (Réveillon) / <strong>${fmtBRL(roundNice(r0.jan * 1.08, 10))}</strong> (Jan) para capturar o teto.`);
-  }
-
   if (state.strategy.platforms === 'both' || state.strategy.platforms === 'all') {
-    tips.push(`<strong>🔄 Paridade Booking.com + Airbnb:</strong> ative sincronização de calendário entre as plataformas para evitar reserva duplicada. Se ativar o programa <strong>Genius (10%)</strong> no Booking, cadastre as diárias ~10% acima da tabela acima.`);
+    tips.push(`<strong>🔄 Booking.com + Airbnb com Casa Inteira:</strong> se anunciar a Casa Inteira e os 2 apartamentos também no Booking.com, use um gestor de canais (<em>channel manager</em>, ex.: Stays) ou deixe a <strong>Casa Inteira só no Airbnb</strong> no começo para simplificar a sincronização. E lembre: se ativar o Genius (10%) no Booking, cadastre as diárias ~10% acima da tabela.`);
   }
 
-  tips.push(`<strong>🧹 Taxa de limpeza sugerida:</strong> configure em <strong>${fmtBRL(cleanFee)} por estadia</strong>. E de maio a novembro, use preço base para <strong>até 4 hóspedes</strong> + adicional de R$ 80/noite por pessoa extra para atrair casais e famílias menores.`);
-
-  const missingGarage = state.units.some(u => !(u.amenities || []).includes('garage_1') && !(u.amenities || []).includes('garage_2'));
-  if (missingGarage) {
-    tips.push(`<strong>🚗 Observação sobre estacionamento:</strong> em unidade sem vaga própria, destaque no anúncio estacionamentos próximos ou facilidade de fazer tudo a pé no Centro Histórico — isso evita reclamações nas avaliações.`);
-  }
+  tips.push(`<strong>🧹 Limpeza e Baixa Temporada:</strong> configure limpeza de <strong>${fmtBRL(cleanFee)}</strong> por apartamento (e <strong>${fmtBRL(houseCleanFee)}</strong> na Casa Inteira). De maio a novembro, nos apartamentos, use diária base para <strong>até 4 hóspedes</strong> + R$ 80/noite por pessoa extra para atrair casais e famílias menores.`);
 
   if (state.strategy.management === 'cohost') {
-    tips.push(`<strong>🏢 Margem com coanfitrião:</strong> os valores líquidos acima já descontam 16% do Airbnb + 18% de gestão. Lembre de alinhar se a comissão do gestor incide sobre o valor líquido (pós-Airbnb) e como fica o custo de limpeza/enxoval.`);
+    tips.push(`<strong>🏢 Margem com coanfitrião:</strong> os valores líquidos acima já descontam 16% do Airbnb + 18% de gestão. Alinhe se o percentual incide sobre o valor líquido (pós-Airbnb) e como fica o custo de limpeza/enxoval.`);
   }
 
-  const waUrl = buildWhatsAppUrl(computedUnits, { totalSummerGross, totalSummerNet, totalAnnualGross, totalAnnualNet });
+  const waUrl = buildWhatsAppUrl(displayItems, { totalSummerGross, totalSummerNet, totalAnnualGross, totalAnnualNet, cleanFee, houseCleanFee });
 
   area.innerHTML = `
     <div class="result-card">
       <div class="result-header">
-        <h2>📋 Guia Personalizado dos 3 Apartamentos</h2>
+        <h2>📋 Guia Personalizado (3 Apartamentos + Casa Inteira)</h2>
         <p>Calculado com base nas suas respostas e nos anúncios reais do Airbnb e Booking.com no Centro de Garopaba.</p>
       </div>
 
       ${unitsHtml}
 
       <div class="revenue-box">
-        <div class="revenue-title">💰 Estimativa Conservadora — Os 3 Apartamentos Juntos (~35% de ocupação/ano)</div>
+        <div class="revenue-title">💰 Estimativa Conservadora dos 3 Imóveis Físicos (~35% de ocupação/ano · sem dupla contagem)</div>
         <div class="rev-grid">
           <div class="rev-stat">
             <div class="rev-stat-label">Só no Verão (Dez–Fev · ~52n cada)</div>
@@ -1887,7 +2155,7 @@ function renderFinalReport() {
           </div>
         </div>
         <p style="font-size:11.5px; color:#2B5B4A; margin-top:8px;">
-          * Valores líquidos pós-comissão da plataforma${cohostActive ? ' e coanfitrião (18%)' : ''}, antes de condomínio, luz, internet, manutenção e IR.
+          * A Casa Inteira substitui os 2 apartamentos da Manoel Araújo nas datas em que for reservada (por isso não é somada em duplicidade). Valores líquidos pós-comissão da plataforma${cohostActive ? ' e coanfitrião (18%)' : ''}, antes de condomínio, luz, internet, manutenção e IR.
         </p>
       </div>
 
@@ -1898,7 +2166,7 @@ function renderFinalReport() {
 
       <div class="cta-stack">
         <a class="btn-wa" href="${waUrl}" target="_blank" rel="noopener">
-          💬 Enviar respostas e tabela pelo WhatsApp
+          💬 Enviar respostas e tabelas pelo WhatsApp
         </a>
         <div class="btn-secondary-row">
           <button class="btn-outline" onclick="copySummary()">📋 Copiar resumo</button>
@@ -1909,19 +2177,25 @@ function renderFinalReport() {
     </div>
   `;
 
-  window.__lastSummaryText = buildSummaryText(computedUnits, { totalSummerGross, totalSummerNet, totalAnnualGross, totalAnnualNet });
+  window.__lastSummaryText = buildSummaryText(displayItems, { totalSummerGross, totalSummerNet, totalAnnualGross, totalAnnualNet, cleanFee, houseCleanFee });
 }
 
-function buildSummaryText(computedUnits, totals) {
+function buildSummaryText(displayItems, totals) {
   const lines = [];
-  lines.push('🌊 *RESPOSTAS E PREÇOS — APARTAMENTOS GAROPABA*');
+  lines.push('🌊 *RESPOSTAS E PREÇOS — IMÓVEIS GAROPABA*');
   lines.push('');
 
-  computedUnits.forEach(({ u, res }) => {
+  displayItems.forEach(({ u, res }) => {
     const r = res.rates;
-    const ams = (u.amenities || []).map(id => (AMENITIES.find(a => a.id === id) || {}).label).filter(Boolean);
-    lines.push(`🏠 *${u.name}*`);
-    lines.push(`• Configuração: ${u.roomsLabel} | ${u.bedsLabel}`);
+    const amCatalog = u.isHouse ? HOUSE_AMENITIES : APT_AMENITIES;
+    const ams = (u.amenities || []).map(id => (amCatalog.find(a => a.id === id) || {}).label).filter(Boolean);
+    lines.push(`${u.isHouse ? '🏡' : '🏠'} *${u.name}*`);
+    if (u.isHouse) {
+      lines.push(`• Capacidade e porte: ${u.capacityLabel} | ${u.roomsLabel}`);
+      lines.push(`• Acesso: ${u.accessLabel}`);
+    } else {
+      lines.push(`• Configuração: ${u.roomsLabel} | ${u.bedsLabel}`);
+    }
     lines.push(`• Diferenciais: ${ams.length ? ams.join(', ') : 'Nenhum extra marcado'}`);
     if (u.note) lines.push(`• Obs.: ${u.note}`);
     lines.push(`• Diárias sugeridas (bruto Airbnb):`);
@@ -1935,27 +2209,28 @@ function buildSummaryText(computedUnits, totals) {
     lines.push('');
   });
 
-  lines.push('⚙️ *PREFERÊNCIAS & OPERAÇÃO*');
+  lines.push('⚙️ *ESTRATÉGIA & OPERAÇÃO*');
+  lines.push(`• Casa Inteira vs. Separados: ${state.strategy.houseModeLabel}`);
   lines.push(`• Mínimo Réveillon: ${state.strategy.reveillonMinLabel}`);
   lines.push(`• Objetivo: ${state.strategy.priorityLabel}`);
   lines.push(`• Gestão: ${state.strategy.managementLabel}`);
   lines.push(`• Canais: ${state.strategy.platformsLabel}`);
-  lines.push(`• Taxa de limpeza: ${state.strategy.cleaningLabel}`);
+  lines.push(`• Limpeza sugerida: ${fmtBRL(totals.cleanFee)}/apê | ${fmtBRL(totals.houseCleanFee)}/Casa Inteira`);
   if (state.strategy.finalNote) {
     lines.push('');
-    lines.push(`💬 *Dúvidas / Recado:*`);
+    lines.push('💬 *Dúvidas / Recado:*');
     lines.push(state.strategy.finalNote);
   }
   lines.push('');
-  lines.push(`💰 *Projeção estimada (3 apês):*`);
+  lines.push('💰 *Projeção conservadora (3 imóveis físicos, sem dupla contagem):*');
   lines.push(`• Verão (Dez–Fev): ${fmtBRL(totals.totalSummerGross)} bruto (~${fmtBRL(totals.totalSummerNet)} líquido)`);
   lines.push(`• Ano inteiro (~35% ocup.): ${fmtBRL(totals.totalAnnualGross)} bruto (~${fmtBRL(totals.totalAnnualNet)} líquido)`);
 
   return lines.join('\n');
 }
 
-function buildWhatsAppUrl(computedUnits, totals) {
-  const text = buildSummaryText(computedUnits, totals);
+function buildWhatsAppUrl(displayItems, totals) {
+  const text = buildSummaryText(displayItems, totals);
   const params = new URLSearchParams(window.location.search);
   const phone = (params.get('wa') || '').replace(/\D/g, '');
   const base = phone ? `https://wa.me/${phone}` : 'https://wa.me/';
