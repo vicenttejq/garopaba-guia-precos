@@ -1,0 +1,2032 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Assistente de Preços — Apartamentos em Garopaba</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --surface-soft: #F3EDE3;
+      --primary: #0D5C63;
+      --primary-dark: #094349;
+      --primary-light: #E6F2F3;
+      --accent: #D96B43;
+      --accent-soft: #FDF0EB;
+      --green: #1B7A56;
+      --green-soft: #E9F7F1;
+      --whatsapp: #25D366;
+      --whatsapp-dark: #1DA851;
+      --text: #1E293B;
+      --text-muted: #5B6777;
+      --border: #E6DFD3;
+      --shadow-sm: 0 2px 8px rgba(15, 45, 50, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 45, 50, 0.09);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      padding-bottom: 48px;
+    }
+
+    /* Header */
+    .hero-header {
+      background: linear-gradient(135deg, #094349 0%, #0D5C63 55%, #16767E 100%);
+      color: #FFFFFF;
+      padding: 20px 16px 26px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-header::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      top: -40px;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0) 70%);
+      pointer-events: none;
+    }
+    .container {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(6px);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin-bottom: 10px;
+    }
+    .hero-title {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 24px;
+      line-height: 1.22;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .hero-sub {
+      font-size: 14px;
+      color: rgba(255,255,255,0.9);
+      max-width: 560px;
+    }
+
+    /* Tabs */
+    .nav-wrap {
+      margin-top: -16px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      padding-top: 4px;
+      background: linear-gradient(180deg, rgba(250,247,242,0) 0%, var(--bg) 38%);
+    }
+    .tab-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface);
+      padding: 6px;
+      border-radius: 16px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border);
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 11px 10px;
+      border-radius: 11px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.2s ease;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(13, 92, 99, 0.25);
+    }
+    .tab-panel { display: none; margin-top: 16px; }
+    .tab-panel.active { display: block; }
+
+    /* Progress bar inside chat */
+    .progress-bar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .progress-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+    .progress-label {
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .progress-actions {
+      display: flex;
+      gap: 6px;
+    }
+    .mini-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .mini-btn:hover { background: var(--surface-soft); color: var(--text); }
+    .mini-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .progress-track {
+      height: 7px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary) 0%, #208B8F 100%);
+      border-radius: 999px;
+      width: 6%;
+      transition: width 0.35s ease;
+    }
+
+    /* Chat stream */
+    .chat-stream {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .msg-row {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      animation: fadeSlide 0.28s ease-out;
+    }
+    .msg-row.user {
+      justify-content: flex-end;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), #228B8D);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(13, 92, 99, 0.22);
+      margin-top: 2px;
+    }
+    .bubble {
+      max-width: 88%;
+      padding: 14px 16px;
+      border-radius: 18px;
+      font-size: 15px;
+      line-height: 1.55;
+      box-shadow: var(--shadow-sm);
+    }
+    .msg-row.bot .bubble {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top-left-radius: 4px;
+      color: var(--text);
+    }
+    .msg-row.user .bubble {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-top-right-radius: 4px;
+      font-weight: 500;
+    }
+    .bot-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .bubble p + p { margin-top: 8px; }
+
+    /* Embedded summary mini-grid inside chat */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .quick-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 11px;
+    }
+    .quick-box.highlight {
+      background: var(--primary-light);
+      border-color: #B8DCE0;
+    }
+    .quick-box-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .quick-box-line {
+      font-size: 13px;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      gap: 4px;
+      margin-top: 3px;
+    }
+    .quick-box-line strong { font-weight: 700; color: var(--primary-dark); }
+
+    .callout-pill {
+      margin-top: 10px;
+      background: var(--accent-soft);
+      border: 1px solid #F2C9B8;
+      color: #8A3A1E;
+      border-radius: 11px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Typing indicator */
+    .typing-dots {
+      display: inline-flex;
+      gap: 5px;
+      padding: 4px 2px;
+    }
+    .typing-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #9BB7BA;
+      animation: bounceDot 1.1s infinite ease-in-out;
+    }
+    .typing-dots span:nth-child(2) { animation-delay: 0.16s; }
+    .typing-dots span:nth-child(3) { animation-delay: 0.32s; }
+    @keyframes bounceDot {
+      0%, 80%, 100% { transform: scale(0.7); opacity: 0.5; }
+      40% { transform: scale(1.1); opacity: 1; }
+    }
+
+    /* Interactive input dock */
+    .controls-dock {
+      margin-top: 14px;
+      background: var(--surface);
+      border: 1.5px solid #C8DDE0;
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-md);
+      animation: fadeSlide 0.25s ease-out;
+    }
+    .dock-hint {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+    .option-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      padding: 13px 15px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: all 0.16s ease;
+    }
+    .option-btn:hover, .option-btn:active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+    .option-btn.primary-action {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+      justify-content: center;
+      text-align: center;
+      font-size: 15px;
+      box-shadow: 0 4px 14px rgba(13, 92, 99, 0.28);
+    }
+    .option-btn.primary-action:hover {
+      background: var(--primary-dark);
+      color: #FFFFFF;
+    }
+    .option-sub {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .option-btn.primary-action .option-sub { color: rgba(255,255,255,0.85); }
+
+    /* Multi-select chips */
+    .chip-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .chip-btn {
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 11px 11px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+    .chip-btn .check-box {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 1.5px solid #B9C4CC;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      flex-shrink: 0;
+      background: #FFFFFF;
+    }
+    .chip-btn.selected {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+    .chip-btn.selected .check-box {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    /* Textarea / Input */
+    .text-input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 16px;
+      padding: 13px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg);
+      color: var(--text);
+      resize: vertical;
+      min-height: 82px;
+      margin-bottom: 10px;
+    }
+    .text-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #FFFFFF;
+    }
+    .dock-row {
+      display: flex;
+      gap: 8px;
+    }
+    .dock-row .option-btn { flex: 1; justify-content: center; text-align: center; }
+
+    /* Result Report Section */
+    .result-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 16px;
+      margin-top: 14px;
+      box-shadow: var(--shadow-md);
+      animation: fadeSlide 0.35s ease-out;
+    }
+    .result-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+    .result-header h2 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 21px;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+    .result-header p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .unit-block {
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      background: #FFFFFF;
+    }
+    .unit-block-head {
+      background: linear-gradient(90deg, var(--primary-light), #F5FAF9);
+      padding: 12px 14px;
+      border-bottom: 1px solid #D2E7E9;
+    }
+    .unit-block-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tier-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--primary);
+      color: #FFFFFF;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .unit-meta {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .price-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    .price-table th {
+      text-align: left;
+      padding: 9px 10px;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+      background: #FAF8F5;
+      border-bottom: 1px solid var(--border);
+    }
+    .price-table td {
+      padding: 10px 10px;
+      border-bottom: 1px solid #F1ECE3;
+      vertical-align: middle;
+    }
+    .price-table tr:last-child td { border-bottom: none; }
+    .price-gross {
+      font-weight: 700;
+      color: var(--primary-dark);
+      font-size: 14.5px;
+      white-space: nowrap;
+    }
+    .price-net {
+      font-weight: 600;
+      color: var(--green);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    .period-sub {
+      display: block;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    /* Revenue summary banner */
+    .revenue-box {
+      background: linear-gradient(135deg, #E9F7F1 0%, #E6F2F3 100%);
+      border: 1px solid #BFE3D4;
+      border-radius: 15px;
+      padding: 15px;
+      margin-bottom: 16px;
+    }
+    .revenue-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #13543C;
+      margin-bottom: 10px;
+    }
+    .rev-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .rev-stat {
+      background: rgba(255,255,255,0.86);
+      border-radius: 11px;
+      padding: 10px 12px;
+    }
+    .rev-stat-label {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .rev-stat-val {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-top: 2px;
+    }
+    .rev-stat-sub {
+      font-size: 12px;
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    /* Dynamic tips */
+    .tip-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 16px;
+    }
+    .tip-item {
+      background: var(--bg);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 11px 11px 0;
+      padding: 10px 12px;
+      font-size: 13.5px;
+    }
+    .tip-item strong { color: var(--text); }
+
+    /* Final CTA buttons */
+    .cta-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .btn-wa {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      background: var(--whatsapp);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 14px;
+      padding: 15px 18px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(37, 211, 102, 0.32);
+      transition: transform 0.15s, background 0.15s;
+    }
+    .btn-wa:hover { background: var(--whatsapp-dark); transform: translateY(-1px); }
+    .btn-secondary-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+    .btn-outline {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 12px 10px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+    .btn-outline:hover { background: var(--surface-soft); border-color: var(--primary); }
+
+    /* Tab 2: Research & Simulator */
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .section-card h3 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 19px;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+    .section-card p {
+      font-size: 14.5px;
+      color: var(--text);
+    }
+
+    /* Simulator */
+    .sim-control { margin: 12px 0; }
+    .sim-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .sim-val {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      height: 6px;
+      cursor: pointer;
+    }
+    .sim-select-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .sim-field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .sim-field select {
+      width: 100%;
+      font-family: inherit;
+      font-size: 14px;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-weight: 600;
+    }
+    .sim-output {
+      margin-top: 14px;
+      background: var(--primary-light);
+      border: 1px solid #B8DCE0;
+      border-radius: 14px;
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .sim-out-item {
+      background: #FFFFFF;
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .sim-out-item span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .sim-out-item strong {
+      font-size: 17px;
+      color: var(--primary-dark);
+    }
+    .sim-out-item.net strong { color: var(--green); }
+
+    /* Comps Filter Pills */
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin: 10px 0 12px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .filter-pill {
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .filter-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+    .comp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .comp-card {
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px 13px;
+      background: var(--bg);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .comp-info h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+    .comp-meta {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .plat-badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+    .plat-airbnb { background: #FFE6EA; color: #C11B3F; }
+    .plat-booking { background: #E3EEFF; color: #003B95; }
+    .comp-price {
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .comp-price strong {
+      display: block;
+      font-size: 16px;
+      color: var(--primary-dark);
+    }
+    .comp-price span {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1E293B;
+      color: #FFFFFF;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 100;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 480px) {
+      .hero-title { font-size: 21px; }
+      .quick-grid, .chip-grid, .rev-grid, .sim-select-row, .sim-output { grid-template-columns: 1fr; }
+      .bubble { max-width: 92%; font-size: 14.5px; }
+      .price-table th, .price-table td { padding: 8px 7px; font-size: 12.5px; }
+      .price-gross { font-size: 13.5px; }
+    }
+
+    @media print {
+      .nav-wrap, .progress-bar-card, .controls-dock, .cta-stack { display: none !important; }
+      body { background: #FFFFFF; padding: 0; }
+      .hero-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .result-card, .unit-block { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero-header">
+    <div class="container">
+      <div class="hero-badge">🌊 Pesquisa Real · Airbnb &amp; Booking · Garopaba/SC</div>
+      <h1 class="hero-title">Guia &amp; Assistente de Preços dos Apartamentos</h1>
+      <p class="hero-sub">3 apartamentos para 6 pessoas no Centro &amp; Rua Manoel Álvaro de Araújo, 201 — personalize os valores em 2 minutos.</p>
+    </div>
+  </header>
+
+  <div class="nav-wrap">
+    <div class="container">
+      <nav class="tab-bar" role="tablist">
+        <button class="tab-btn active" id="tab-chat-btn" role="tab" aria-selected="true" onclick="switchTab('chat')">
+          💬 Conversar
+        </button>
+        <button class="tab-btn" id="tab-research-btn" role="tab" aria-selected="false" onclick="switchTab('research')">
+          📊 Pesquisa &amp; Simulador
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- TAB 1: CONVERSATIONAL ASSISTANT -->
+    <section id="panel-chat" class="tab-panel active">
+      <div class="progress-bar-card">
+        <div class="progress-top">
+          <span class="progress-label" id="progress-label">Início · Boas-vindas</span>
+          <div class="progress-actions">
+            <button class="mini-btn" id="btn-back" onclick="goBack()" disabled>← Voltar</button>
+            <button class="mini-btn" onclick="resetConversation()">↻ Recomeçar</button>
+          </div>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      </div>
+
+      <div class="chat-stream" id="chat-stream"></div>
+      <div id="controls-area"></div>
+      <div id="result-area"></div>
+    </section>
+
+    <!-- TAB 2: RESEARCH & SIMULATOR -->
+    <section id="panel-research" class="tab-panel">
+      <div class="section-card">
+        <h3>📍 Por que a Rua Manoel Araújo, 201 é um diferencial raro</h3>
+        <p>Fica no miolo do <strong>Centro Histórico de Garopaba</strong>, colada à faixa de areia da <strong>Praia Central</strong>, ao lado da Casa de Cultura (nº 200/203), Praça 21 de Abril e restaurantes tradicionais — permitindo fazer tudo a pé.</p>
+        <div class="callout-pill">
+          🔥 No levantamento de hoje, <strong>96% dos imóveis centrais já estão esgotados para o Réveillon</strong> no Booking.com e restavam apenas 4 apartamentos de 5 noites no mapa central do Airbnb. Imóveis realmente beira-mar no Centro sustentam um prêmio de <strong>15% a 30%</strong> sobre unidades a 2–4 quadras do mar.
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h3>🧮 Simulador: quanto cai líquido na conta?</h3>
+        <p style="font-size:13.5px; color:var(--text-muted); margin-bottom:10px;">
+          No Brasil, o <strong>Airbnb desconta 16%</strong> direto do anfitrião (tarifa única) e o <strong>Booking.com cobra 15%</strong> (ou 18% no Preferencial + eventuais descontos Genius). Teste qualquer diária abaixo:
+        </p>
+
+        <div class="sim-control">
+          <div class="sim-label-row">
+            <span>Diária anunciada ao hóspede</span>
+            <span class="sim-val" id="sim-rate-label">R$ 1.400</span>
+          </div>
+          <input type="range" id="sim-rate" min="350" max="3000" step="50" value="1400" oninput="updateSimulator()" />
+        </div>
+
+        <div class="sim-control">
+          <div class="sim-label-row">
+            <span>Número de noites</span>
+            <span class="sim-val" id="sim-nights-label">5 noites</span>
+          </div>
+          <input type="range" id="sim-nights" min="2" max="10" step="1" value="5" oninput="updateSimulator()" />
+        </div>
+
+        <div class="sim-select-row">
+          <div class="sim-field">
+            <label for="sim-platform">Canal / Plataforma</label>
+            <select id="sim-platform" onchange="updateSimulator()">
+              <option value="0.16">Airbnb (taxa única 16%)</option>
+              <option value="0.15">Booking.com padrão (15%)</option>
+              <option value="0.18">Booking Preferencial (18%)</option>
+              <option value="0.235">Booking + Genius 10% (~23,5%)</option>
+              <option value="0">Reserva Direta / WhatsApp (0%)</option>
+            </select>
+          </div>
+          <div class="sim-field">
+            <label for="sim-cohost">Gestão / Coanfitrião</label>
+            <select id="sim-cohost" onchange="updateSimulator()">
+              <option value="0">Gestão própria (0%)</option>
+              <option value="0.15">Coanfitrião / Imob. (15%)</option>
+              <option value="0.20">Coanfitrião / Imob. (20%)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="sim-output">
+          <div class="sim-out-item">
+            <span>Total pago pelo hóspede</span>
+            <strong id="sim-total-guest">R$ 7.000</strong>
+          </div>
+          <div class="sim-out-item">
+            <span>Comissões descontadas</span>
+            <strong id="sim-fees" style="color:#B44B27;">- R$ 1.120</strong>
+          </div>
+          <div class="sim-out-item net">
+            <span>Líquido total p/ vocês</span>
+            <strong id="sim-net-total">R$ 5.880</strong>
+          </div>
+          <div class="sim-out-item net">
+            <span>Líquido por noite</span>
+            <strong id="sim-net-night">R$ 1.176/noite</strong>
+          </div>
+        </div>
+        <p style="font-size:12px; color:var(--text-muted); margin-top:8px;">
+          * Valores de diárias antes da taxa de limpeza (em Garopaba costuma ser R$ 220 a R$ 350 por estadia, repassada à faxina/lavanderia).
+        </p>
+      </div>
+
+      <div class="section-card">
+        <h3>🔎 Anúncios Reais Pesquisados (6 pessoas · Centro)</h3>
+        <p style="font-size:13.5px; color:var(--text-muted);">
+          Valores efetivos por noite (com taxas inclusas) coletados em dezembro/2026 no Airbnb Brasil e Booking.com:
+        </p>
+        <div class="filter-pills" id="comp-pills">
+          <button class="filter-pill active" onclick="renderComps('reveillon', this)">🎆 Réveillon</button>
+          <button class="filter-pill" onclick="renderComps('janeiro', this)">☀️ Janeiro</button>
+          <button class="filter-pill" onclick="renderComps('carnaval', this)">🎉 Carnaval</button>
+          <button class="filter-pill" onclick="renderComps('baixa', this)">🐋 Baixa (Maio)</button>
+        </div>
+        <div class="comp-list" id="comp-list"></div>
+      </div>
+
+      <div class="section-card">
+        <h3>💡 4 Dicas de Ouro para a Estreia</h3>
+        <div class="tip-list" style="margin-bottom:0;">
+          <div class="tip-item">
+            <strong>1. Cuidado com o desconto de 20% de "Novo Anúncio" no Airbnb:</strong> ele se aplica automaticamente às 3 primeiras reservas. Não deixe esse desconto ativo sobre o preço final do Réveillon (senão vende barato demais) — use-o em datas pré-Natal ou ajuste a tarifa base antes.
+          </div>
+          <div class="tip-item">
+            <strong>2. Aproveite ter 2 apartamentos na Manoel Araújo 201:</strong> dá para lançar um com preço um pouco mais competitivo para conquistar as primeiras notas 5 estrelas rápido e o outro ~10–15% acima para testar o teto do mercado.
+          </div>
+          <div class="tip-item">
+            <strong>3. Truque para a Baixa Temporada (Maio a Setembro):</strong> configure a tarifa base para <strong>até 4 pessoas</strong> + adicional de R$ 70–R$ 100/noite por hóspede extra. No inverno e na temporada de Baleia-Franca (ago–set), a maioria viaja em 2 a 4 pessoas.
+          </div>
+          <div class="tip-item">
+            <strong>4. Se anunciar no Airbnb e Booking juntos:</strong> sincronize os calendários (iCal ou gestor de canais) para nunca dar reserva duplicada no verão, e lembre que o programa Genius da Booking sai do bolso do proprietário.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast">Copiado!</div>
+
+<script>
+// ==================== MARKET RESEARCH DATA ====================
+const COMPS_DATA = {
+  reveillon: [
+    { plat: 'Booking', name: 'Apartamento familiar (0,7 km do centro)', meta: '2 quartos · 2 banheiros · 5 noites (28/12–02/01)', price: 1275, total: 'R$ 6.375 / 5n' },
+    { plat: 'Airbnb', name: 'Apto 101 2D condomínio c/ piscina (Centro)', meta: '2 quartos · piscina · mínimo 7 noites', price: 1585, total: '~R$ 11.094 / 7n' },
+    { plat: 'Airbnb', name: 'Apartamento Beira-Mar (próx. Praça Ivo Silveira)', meta: '1 quarto · 6 hósp. · acesso à praia · 5 noites', price: 1600, total: 'R$ 8.000 / 5n' },
+    { plat: 'Booking', name: 'Pousada Brisa Ferrugem (Apto Deluxe 70 m²)', meta: '2 quartos · 5 km do centro · nota 8,5 · 5 noites', price: 1725, total: 'R$ 8.624 / 5n' },
+    { plat: 'Airbnb', name: 'Apartamento no Coração de Garopaba (Centro)', meta: '3 quartos · 3 banheiros · mínimo 7 noites', price: 2232, total: '~R$ 15.624 / 7n' },
+    { plat: 'Airbnb', name: 'Solar de Garopaba Apto 201 (2 quadras do mar)', meta: '3 quartos · varanda gourmet · 5 noites', price: 2994, total: 'R$ 14.970 / 5n' },
+    { plat: 'Airbnb', name: 'Sobrado alto padrão no Centro (3 quartos)', meta: '3 quartos · condomínio alto padrão · mín. 7 noites', price: 3000, total: '~R$ 21.000 / 7n' }
+  ],
+  janeiro: [
+    { plat: 'Booking', name: 'Apto térreo c/ ar e 2 suítes (50 m do centro)', meta: '2 suítes · nota 8,2 · 11–16/01 (5 noites)', price: 840, total: 'R$ 4.200 / 5n' },
+    { plat: 'Booking', name: 'San Pietro Apto 201 (0,6 km do centro)', meta: '2 quartos · 65 m² · nota 8,2 · 5 noites', price: 862, total: 'R$ 4.311 / 5n' },
+    { plat: 'Booking', name: 'Casas no Centro Histórico de Garopaba', meta: '2 quartos · 80 m² · nota 9,4 (Loc. 10) · 5 noites', price: 1003, total: 'R$ 5.015 / 5n' },
+    { plat: 'Airbnb', name: 'Sobrado José Donato — 3 suítes (Centro)', meta: '3 suítes · ★ 5,0 (24 aval.) · ar split · garagem', price: 1379, total: 'R$ 6.895 / 5n' },
+    { plat: 'Airbnb', name: 'Apê 100 m² moderno, Super King, ar (Centro)', meta: '2 quartos · ★ 5,0 · Preferido dos hóspedes', price: 1399, total: 'R$ 6.995 / 5n' },
+    { plat: 'Airbnb', name: 'Apto 3 dorm. a 100 m da Praia Central', meta: '3 quartos · churrasqueira · 2 vagas · Preferido', price: 1460, total: '~R$ 7.302 / 5n' },
+    { plat: 'Booking', name: 'Apartamento em Localização Central (400 m)', meta: '3 quartos · 3 banheiros · 5 noites', price: 1477, total: 'R$ 7.385 / 5n' },
+    { plat: 'Airbnb', name: 'Apartamento Beira-Mar (Centro)', meta: '1 quarto · acesso direto à praia · 6 hósp.', price: 1550, total: '~R$ 7.752 / 5n' },
+    { plat: 'Airbnb', name: 'Condomínio fechado frente ao mar (Morrinhos)', meta: '3 quartos pé na areia · vista oceano (teto ref.)', price: 3242, total: '~R$ 16.212 / 5n' }
+  ],
+  carnaval: [
+    { plat: 'Booking', name: 'Apto térreo 2 suítes (50 m do centro)', meta: '2 suítes · nota 8,2 · 05–10/02/2027 (5 noites)', price: 1030, total: 'R$ 5.150 / 5n' },
+    { plat: 'Booking', name: 'Condomínio Jardins (0,7 km do centro)', meta: '2 quartos · 85 m² · nota 9,3 · 5 noites', price: 1151, total: 'R$ 5.755 / 5n' },
+    { plat: 'Airbnb', name: 'Apto 2 dormitórios no Centro Histórico', meta: '2 quartos · ar · churrasqueira · Preferido', price: 1185, total: 'R$ 5.927 / 5n' },
+    { plat: 'Booking', name: 'Condomínio Isana — Beira-mar (0,7 km)', meta: 'Loft 2 quartos · Beira-mar · nota 9,0', price: 1370, total: 'R$ 6.850 / 5n' },
+    { plat: 'Booking', name: 'Solar de Garopaba Duplex (0,6 km)', meta: '3 quartos · 80 m² · nota 10 (21 aval.)', price: 1372, total: 'R$ 6.860 / 5n' },
+    { plat: 'Airbnb', name: 'Apto 3 a 1 quadra do mar (Superhost)', meta: '2 quartos · ★ 4,79 (87 avaliações)', price: 1413, total: 'R$ 7.063 / 5n' },
+    { plat: 'Booking', name: 'Condomínio Brises Downtown (50 m do centro)', meta: '2 quartos · piscina · 5 noites', price: 1460, total: 'R$ 7.300 / 5n' },
+    { plat: 'Airbnb', name: 'Apto 203 2D condomínio c/ piscina (Centro)', meta: '2 quartos · piscina · Preferido dos hóspedes', price: 1531, total: '~R$ 7.656 / 5n' },
+    { plat: 'Airbnb', name: 'Apartamento 4 a poucos passos do mar', meta: '3 quartos · Beira-mar · Superhost (83 aval.)', price: 1990, total: 'R$ 9.948 / 5n' }
+  ],
+  baixa: [
+    { plat: 'Booking', name: 'Condomínio Jardins (0,7 km do centro)', meta: '2 quartos · 85 m² · nota 9,3 · FDS Maio (3n)', price: 329, total: 'R$ 987 / 3n' },
+    { plat: 'Booking', name: 'Condomínio Isana — Beira-mar (0,7 km)', meta: 'Loft 2 quartos · Beira-mar · nota 9,0', price: 375, total: 'R$ 1.125 / 3n' },
+    { plat: 'Airbnb', name: 'Apto 3 a 1 quadra do mar & Loft Beira-Mar', meta: 'Superhost / Preferido · 3 noites FDS Maio', price: 400, total: 'R$ 1.200 / 3n' },
+    { plat: 'Airbnb', name: '150 m da Praia Central (3 quartos)', meta: '3 quartos · ar-condicionado · Wi-Fi', price: 466, total: '~R$ 1.398 / 3n' },
+    { plat: 'Airbnb', name: 'Apartamento 4 a poucos passos do mar', meta: '3 quartos · Beira-mar · Superhost', price: 482, total: 'R$ 1.445 / 3n' },
+    { plat: 'Booking', name: 'Sol Nascente (0,7 km · 130 m²)', meta: '2 quartos · 2 banheiros · nota 10', price: 525, total: 'R$ 1.575 / 3n' },
+    { plat: 'Airbnb', name: 'Apto Beira-Mar c/ piscina ISP0101', meta: '2 quartos · piscina · lavadora/secadora', price: 576, total: 'R$ 1.728 / 3n' },
+    { plat: 'Airbnb', name: 'Apto 203 2D c/ piscina (Centro)', meta: '2 quartos · piscina · Preferido dos hóspedes', price: 648, total: '~R$ 1.944 / 3n' },
+    { plat: 'Airbnb', name: 'Condomínio Mágico (3 quartos c/ piscina)', meta: '3 quartos · piscina · Preferido dos hóspedes', price: 729, total: 'R$ 2.187 / 3n' }
+  ]
+};
+
+const AMENITIES = [
+  { id: 'sea_front', label: '🌊 Vista mar frontal', weightBeira: 0.12, weightCentro: 0.08 },
+  { id: 'sea_partial', label: '🌅 Vista mar lateral/parcial', weightBeira: 0.05, weightCentro: 0.05 },
+  { id: 'bbq', label: '🥩 Sacada c/ churrasqueira', weightBeira: 0.04, weightCentro: 0.04 },
+  { id: 'ac_all', label: '❄️ Ar em todos os quartos', weightBeira: 0.03, weightCentro: 0.03 },
+  { id: 'garage_1', label: '🚗 1 vaga de garagem', weightBeira: 0.02, weightCentro: 0.02 },
+  { id: 'garage_2', label: '🚗🚗 2 vagas de garagem', weightBeira: 0.05, weightCentro: 0.05 },
+  { id: 'pool', label: '🏊 Piscina no prédio', weightBeira: 0.06, weightCentro: 0.06 },
+  { id: 'new_high', label: '✨ Acabamento / móveis novos', weightBeira: 0.04, weightCentro: 0.04 },
+  { id: 'laundry', label: '🧺 Máquina de lavar', weightBeira: 0.01, weightCentro: 0.01 },
+  { id: 'pet', label: '🐾 Aceita pet', weightBeira: 0.02, weightCentro: 0.02 }
+];
+
+// ==================== CONVERSATION STATE ====================
+const STORAGE_KEY = 'garopaba_assistente_v1';
+
+let state = {
+  stepIndex: 0,
+  history: [], // snapshots for Back button
+  beiraSame: null, // true = 2 units share profile, false = separate
+  units: [], // array of unit profile objects
+  strategy: {
+    reveillonMin: null,
+    priority: null,
+    management: null,
+    platforms: null,
+    cleaning: null,
+    finalNote: ''
+  },
+  completed: false
+};
+
+let currentSteps = [];
+let selectedAmenities = new Set();
+
+function buildSteps() {
+  const steps = [
+    { id: 'welcome', label: 'Boas-vindas e visão geral' },
+    { id: 'beira_same', label: 'Sobre os 2 apês da Rua Manoel Araújo 201' }
+  ];
+
+  const unitDefs = state.beiraSame === false
+    ? [
+        { key: 'beira1', name: 'Apto 1 — Beira-Mar (Manoel Araújo 201)', isBeira: true, count: 1 },
+        { key: 'beira2', name: 'Apto 2 — Beira-Mar (Manoel Araújo 201)', isBeira: true, count: 1 },
+        { key: 'centro', name: 'Apto 3 — Centro (não beira-mar)', isBeira: false, count: 1 }
+      ]
+    : [
+        { key: 'beira_par', name: '2 Aptos Beira-Mar (Manoel Araújo 201)', isBeira: true, count: 2 },
+        { key: 'centro', name: 'Apto do Centro (não beira-mar)', isBeira: false, count: 1 }
+      ];
+
+  unitDefs.forEach((u, idx) => {
+    steps.push({ id: `u_${idx}_rooms`, unitIdx: idx, unitDef: u, kind: 'rooms', label: `${u.name} · Quartos` });
+    steps.push({ id: `u_${idx}_beds`, unitIdx: idx, unitDef: u, kind: 'beds', label: `${u.name} · Camas` });
+    steps.push({ id: `u_${idx}_amenities`, unitIdx: idx, unitDef: u, kind: 'amenities', label: `${u.name} · Diferenciais` });
+    steps.push({ id: `u_${idx}_note`, unitIdx: idx, unitDef: u, kind: 'note', label: `${u.name} · Detalhes` });
+  });
+
+  steps.push({ id: 'strat_rev', label: 'Estratégia · Réveillon' });
+  steps.push({ id: 'strat_priority', label: 'Estratégia · Objetivo' });
+  steps.push({ id: 'strat_mgmt', label: 'Operação · Gestão' });
+  steps.push({ id: 'strat_plat', label: 'Operação · Plataformas' });
+  steps.push({ id: 'strat_clean', label: 'Operação · Taxa de limpeza' });
+  steps.push({ id: 'strat_final', label: 'Dúvidas e recado final' });
+  steps.push({ id: 'done', label: 'Tabela Personalizada Pronta!' });
+  return steps;
+}
+
+function ensureUnit(idx, def) {
+  if (!state.units[idx]) {
+    state.units[idx] = {
+      key: def.key,
+      name: def.name,
+      isBeira: def.isBeira,
+      count: def.count,
+      rooms: null,
+      roomsLabel: '',
+      beds: null,
+      bedsLabel: '',
+      amenities: [],
+      note: ''
+    };
+  }
+  return state.units[idx];
+}
+
+// ==================== UI HELPERS ====================
+function fmtBRL(n) {
+  return 'R$ ' + Math.round(n).toLocaleString('pt-BR');
+}
+
+function roundNice(val, step = 10) {
+  return Math.round(val / step) * step;
+}
+
+function switchTab(tab) {
+  const chatBtn = document.getElementById('tab-chat-btn');
+  const resBtn = document.getElementById('tab-research-btn');
+  chatBtn.classList.toggle('active', tab === 'chat');
+  resBtn.classList.toggle('active', tab === 'research');
+  chatBtn.setAttribute('aria-selected', String(tab === 'chat'));
+  resBtn.setAttribute('aria-selected', String(tab === 'research'));
+  document.getElementById('panel-chat').classList.toggle('active', tab === 'chat');
+  document.getElementById('panel-research').classList.toggle('active', tab === 'research');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed.stepIndex === 'number') {
+        state = parsed;
+        return true;
+      }
+    }
+  } catch (e) {}
+  return false;
+}
+
+// ==================== CHAT RENDERING ====================
+function addBotBubble(html, animate = true) {
+  const stream = document.getElementById('chat-stream');
+  const row = document.createElement('div');
+  row.className = 'msg-row bot';
+  if (!animate) row.style.animation = 'none';
+  row.innerHTML = `
+    <div class="avatar">🌴</div>
+    <div class="bubble">
+      <div class="bot-name">Consultor Garopaba</div>
+      ${html}
+    </div>`;
+  stream.appendChild(row);
+  return row;
+}
+
+function addUserBubble(text, animate = true) {
+  const stream = document.getElementById('chat-stream');
+  const row = document.createElement('div');
+  row.className = 'msg-row user';
+  if (!animate) row.style.animation = 'none';
+  row.innerHTML = `<div class="bubble">${escapeHtml(text)}</div>`;
+  stream.appendChild(row);
+  return row;
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function scrollToBottom() {
+  setTimeout(() => {
+    const target = document.getElementById('controls-area');
+    const res = document.getElementById('result-area');
+    const el = (res && res.innerHTML.trim()) ? res : target;
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'end' });
+  }, 80);
+}
+
+function updateProgress() {
+  currentSteps = buildSteps();
+  const total = currentSteps.length - 1;
+  const pct = Math.min(100, Math.max(6, Math.round((state.stepIndex / total) * 100)));
+  document.getElementById('progress-fill').style.width = pct + '%';
+  const cur = currentSteps[Math.min(state.stepIndex, total)];
+  document.getElementById('progress-label').textContent =
+    state.completed ? '✅ Concluído · Guia Personalizado' : `${cur.label} (${pct}%)`;
+  document.getElementById('btn-back').disabled = state.history.length === 0;
+}
+
+function renderEntireTranscript(withTypingOnLast = false) {
+  const stream = document.getElementById('chat-stream');
+  const controls = document.getElementById('controls-area');
+  const result = document.getElementById('result-area');
+  stream.innerHTML = '';
+  controls.innerHTML = '';
+  result.innerHTML = '';
+
+  currentSteps = buildSteps();
+  updateProgress();
+
+  // Render past steps cleanly
+  for (let i = 0; i < state.stepIndex; i++) {
+    const st = currentSteps[i];
+    addBotBubble(getBotPromptHtml(st), false);
+    const ans = getRecordedAnswerText(st);
+    if (ans) addUserBubble(ans, false);
+  }
+
+  const activeStep = currentSteps[Math.min(state.stepIndex, currentSteps.length - 1)];
+
+  if (withTypingOnLast) {
+    const typingRow = addBotBubble('<div class="typing-dots"><span></span><span></span><span></span></div>', true);
+    setTimeout(() => {
+      typingRow.remove();
+      showActiveStep(activeStep);
+    }, 420);
+  } else {
+    showActiveStep(activeStep);
+  }
+}
+
+function showActiveStep(step) {
+  if (step.id === 'done') {
+    state.completed = true;
+    saveState();
+    updateProgress();
+    addBotBubble(`
+      <p><strong>Prontinho! 🎉</strong> Com base em tudo o que você me contou e nos preços reais de Garopaba no Airbnb e Booking.com, montei abaixo a <strong>tabela personalizada para cada apartamento</strong>.</p>
+      <p>Dê uma olhada nos valores e, quando quiser, clique no botão verde lá embaixo para enviar todas as suas respostas e sugestões direto pelo <strong>WhatsApp</strong>.</p>
+    `, true);
+    renderFinalReport();
+    scrollToBottom();
+    return;
+  }
+
+  addBotBubble(getBotPromptHtml(step), true);
+  renderControlsForStep(step);
+  if (state.stepIndex > 0) scrollToBottom();
+}
+
+function getBotPromptHtml(step) {
+  if (step.id === 'welcome') {
+    return `
+      <p><strong>Olá! Que alegria ajudar com os seus 3 apartamentos em Garopaba! 🌊</strong></p>
+      <p>Pesquisamos hoje os preços reais no <strong>Airbnb</strong> e no <strong>Booking.com</strong> para apartamentos de 6 pessoas no Centro e no entorno da <strong>Rua Manoel Álvaro de Araújo, 201</strong>. Veja o ponto de partida do mercado:</p>
+      <div class="quick-grid">
+        <div class="quick-box highlight">
+          <div class="quick-box-title">🌊 Beira-Mar (Manoel Araújo 201)</div>
+          <div class="quick-box-line"><span>Réveillon</span><strong>R$ 1.900–2.500</strong></div>
+          <div class="quick-box-line"><span>Janeiro</span><strong>R$ 1.200–1.600</strong></div>
+          <div class="quick-box-line"><span>Carnaval</span><strong>R$ 1.450–1.850</strong></div>
+          <div class="quick-box-line"><span>Baixa (Mai–Set)</span><strong>R$ 480–680</strong></div>
+        </div>
+        <div class="quick-box">
+          <div class="quick-box-title">🏘️ Centro (Não Beira-Mar)</div>
+          <div class="quick-box-line"><span>Réveillon</span><strong>R$ 1.600–2.000</strong></div>
+          <div class="quick-box-line"><span>Janeiro</span><strong>R$ 950–1.300</strong></div>
+          <div class="quick-box-line"><span>Carnaval</span><strong>R$ 1.200–1.500</strong></div>
+          <div class="quick-box-line"><span>Baixa (Mai–Set)</span><strong>R$ 380–550</strong></div>
+        </div>
+      </div>
+      <div class="callout-pill">
+        ⚡ Hoje, <strong>96% dos apartamentos no Centro já estão reservados para o Réveillon</strong>! Vamos fazer algumas perguntinhas rápidas (leva ~2 min) para eu calcular o preço exato de cada um dos 3 apartamentos?
+      </div>
+    `;
+  }
+
+  if (step.id === 'beira_same') {
+    return `
+      <p>Primeiro, para poupar o seu tempo: os <strong>dois apartamentos da Rua Manoel Álvaro de Araújo, 201</strong> são bem parecidos entre si ou têm diferenças importantes (por exemplo, um tem vista mar melhor ou mais quartos)?</p>
+    `;
+  }
+
+  if (step.kind === 'rooms') {
+    return `<p>Vamos falar sobre: <strong>${step.unitDef.name}</strong>.<br/>Qual é a configuração de <strong>quartos e banheiros</strong>?</p>`;
+  }
+
+  if (step.kind === 'beds') {
+    return `<p>Como as <strong>6 pessoas</strong> ficam acomodadas em <strong>${step.unitDef.name}</strong>?</p>`;
+  }
+
+  if (step.kind === 'amenities') {
+    return `<p>Quais destes <strong>diferenciais</strong> existem em <strong>${step.unitDef.name}</strong>? <em>(Pode marcar vários!)</em></p>`;
+  }
+
+  if (step.kind === 'note') {
+    const extraHint = step.unitDef.isBeira
+      ? 'Ex.: andar, se tem elevador, distância exata da areia ou algum detalhe especial.'
+      : 'Ex.: quantas quadras fica da praia, nome do prédio/rua ou algum destaque especial.';
+    return `<p>Tem mais algum detalhe importante sobre <strong>${step.unitDef.name}</strong>? <em>(${extraHint})</em></p>`;
+  }
+
+  if (step.id === 'strat_rev') {
+    return `<p>Ótimo! Agora só faltam <strong>5 perguntinhas rápidas sobre a estratégia</strong> de vocês. 🎯</p><p>Para o <strong>Réveillon</strong>, vocês preferem exigir pacote mínimo de <strong>5 noites</strong> ou <strong>7 noites</strong>?</p>`;
+  }
+
+  if (step.id === 'strat_priority') {
+    return `<p>Como os anúncios vão estrear agora no final do ano <strong>ainda sem avaliações</strong>, qual é a prioridade de vocês nesse início?</p>`;
+  }
+
+  if (step.id === 'strat_mgmt') {
+    return `<p>Quem vai cuidar das reservas, conversas com hóspedes e entrega das chaves?</p>`;
+  }
+
+  if (step.id === 'strat_plat') {
+    return `<p>Em quais canais vocês pensam em anunciar?</p>`;
+  }
+
+  if (step.id === 'strat_clean') {
+    return `<p>Quanto vocês estimam gastar com <strong>faxina + lavanderia</strong> a cada saída de hóspedes (para definir a taxa de limpeza)?</p>`;
+  }
+
+  if (step.id === 'strat_final') {
+    return `<p>Última pergunta! 💬 Você tem alguma <strong>dúvida, receio, preço mínimo que tem em mente</strong> ou algum recado que queira mandar junto com suas respostas?</p>`;
+  }
+
+  return '';
+}
+
+function getRecordedAnswerText(step) {
+  if (step.id === 'welcome') return 'Vamos personalizar para os nossos 3 apartamentos!';
+  if (step.id === 'beira_same') return state.beiraSame ? 'Os dois da Manoel Araújo 201 são bem parecidos' : 'Eles são diferentes, quero detalhar cada um';
+  if (step.kind) {
+    const u = state.units[step.unitIdx];
+    if (!u) return '';
+    if (step.kind === 'rooms') return u.roomsLabel;
+    if (step.kind === 'beds') return u.bedsLabel;
+    if (step.kind === 'amenities') {
+      if (!u.amenities.length) return 'Nenhum diferencial extra marcado';
+      return u.amenities.map(id => (AMENITIES.find(a => a.id === id) || {}).label).filter(Boolean).join(' · ');
+    }
+    if (step.kind === 'note') return u.note ? u.note : 'Sem observações adicionais';
+  }
+  if (step.id === 'strat_rev') return state.strategy.reveillonMinLabel;
+  if (step.id === 'strat_priority') return state.strategy.priorityLabel;
+  if (step.id === 'strat_mgmt') return state.strategy.managementLabel;
+  if (step.id === 'strat_plat') return state.strategy.platformsLabel;
+  if (step.id === 'strat_clean') return state.strategy.cleaningLabel;
+  if (step.id === 'strat_final') return state.strategy.finalNote ? state.strategy.finalNote : 'Nenhuma dúvida extra — pode gerar a tabela!';
+  return '';
+}
+
+function pushHistory() {
+  state.history.push(JSON.parse(JSON.stringify({
+    stepIndex: state.stepIndex,
+    beiraSame: state.beiraSame,
+    units: state.units,
+    strategy: state.strategy,
+    completed: state.completed
+  })));
+}
+
+function advance(mutator) {
+  pushHistory();
+  mutator();
+  state.stepIndex += 1;
+  state.completed = false;
+  saveState();
+  renderEntireTranscript(true);
+}
+
+function goBack() {
+  if (!state.history.length) return;
+  const prev = state.history.pop();
+  state.stepIndex = prev.stepIndex;
+  state.beiraSame = prev.beiraSame;
+  state.units = prev.units;
+  state.strategy = prev.strategy;
+  state.completed = false;
+  saveState();
+  renderEntireTranscript(false);
+}
+
+function resetConversation() {
+  if (!confirm('Deseja recomeçar a conversa do início?')) return;
+  state = {
+    stepIndex: 0,
+    history: [],
+    beiraSame: null,
+    units: [],
+    strategy: { reveillonMin: null, priority: null, management: null, platforms: null, cleaning: null, finalNote: '' },
+    completed: false
+  };
+  saveState();
+  renderEntireTranscript(false);
+}
+
+function renderControlsForStep(step) {
+  const dock = document.getElementById('controls-area');
+  dock.innerHTML = '';
+  const wrap = document.createElement('div');
+  wrap.className = 'controls-dock';
+
+  const makeBtn = (title, sub, onClick, isPrimary = false) => {
+    const b = document.createElement('button');
+    b.className = 'option-btn' + (isPrimary ? ' primary-action' : '');
+    b.innerHTML = `<span>${title}${sub ? `<span class="option-sub">${sub}</span>` : ''}</span>${isPrimary ? '' : '<span>›</span>'}`;
+    b.onclick = onClick;
+    return b;
+  };
+
+  if (step.id === 'welcome') {
+    wrap.innerHTML = '<div class="dock-hint">Escolha como quer começar</div>';
+    const list = document.createElement('div');
+    list.className = 'option-list';
+    list.appendChild(makeBtn('✨ Personalizar preços dos 3 apartamentos', 'Leva cerca de 2 minutos', () => advance(() => {}), true));
+    list.appendChild(makeBtn('📊 Ver primeiro a pesquisa do Airbnb e Booking', 'Anúncios reais + simulador de taxas', () => switchTab('research')));
+    wrap.appendChild(list);
+  }
+
+  else if (step.id === 'beira_same') {
+    wrap.innerHTML = '<div class="dock-hint">Toque na melhor opção</div>';
+    const list = document.createElement('div');
+    list.className = 'option-list';
+    list.appendChild(makeBtn('👯 São bem parecidos (mesmo padrão)', 'Respondo 1 vez pelos dois da Rua Manoel Araújo 201', () => advance(() => { state.beiraSame = true; state.units = []; })));
+    list.appendChild(makeBtn('🏠 São diferentes entre si', 'Quero responder separadamente para o Apto 1 e o Apto 2', () => advance(() => { state.beiraSame = false; state.units = []; })));
+    wrap.appendChild(list);
+  }
+
+  else if (step.kind === 'rooms') {
+    wrap.innerHTML = '<div class="dock-hint">Quartos e banheiros</div>';
+    const list = document.createElement('div');
+    list.className = 'option-list';
+    const opts = [
+      { id: '2q1b', t: '2 quartos + 1 banheiro', s: 'Configuração compacta para 6 pessoas' },
+      { id: '2q2b', t: '2 quartos + 2 banheiros (1 ou 2 suítes)', s: 'Mais conforto para 6 hóspedes' },
+      { id: '3q2b', t: '3 quartos + 2 ou mais banheiros', s: 'Configuração premium mais disputada por famílias' }
+    ];
+    opts.forEach(o => {
+      list.appendChild(makeBtn(o.t, o.s, () => advance(() => {
+        const u = ensureUnit(step.unitIdx, step.unitDef);
+        u.rooms = o.id;
+        u.roomsLabel = o.t;
+      })));
+    });
+    wrap.appendChild(list);
+  }
+
+  else if (step.kind === 'beds') {
+    wrap.innerHTML = '<div class="dock-hint">Acomodação para 6 pessoas</div>';
+    const list = document.createElement('div');
+    list.className = 'option-list';
+    const opts = [
+      { id: 'all_beds', t: '🛏️ Todas as 6 pessoas em camas nos quartos', s: 'Mais valorizado no Airbnb e Booking' },
+      { id: 'bunk', t: '🪜 Camas de casal + beliche / cama auxiliar', s: 'Ótimo para famílias com filhos' },
+      { id: 'sofa_bed', t: '🛋️ 4 em camas + 2 em sofá-cama na sala', s: 'Funciona bem, mas reduz levemente o teto da diária' }
+    ];
+    opts.forEach(o => {
+      list.appendChild(makeBtn(o.t, o.s, () => advance(() => {
+        const u = ensureUnit(step.unitIdx, step.unitDef);
+        u.beds = o.id;
+        u.bedsLabel = o.t;
+      })));
+    });
+    wrap.appendChild(list);
+  }
+
+  else if (step.kind === 'amenities') {
+    const existing = ensureUnit(step.unitIdx, step.unitDef).amenities || [];
+    selectedAmenities = new Set(existing);
+    wrap.innerHTML = '<div class="dock-hint">Marque tudo o que o apartamento oferece</div>';
+    const grid = document.createElement('div');
+    grid.className = 'chip-grid';
+
+    AMENITIES.forEach(a => {
+      // Hide sea_front if not beachfront? Keep available just in case high floor has sea view!
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'chip-btn' + (selectedAmenities.has(a.id) ? ' selected' : '');
+      btn.innerHTML = `<span class="check-box">${selectedAmenities.has(a.id) ? '✓' : ''}</span><span>${a.label}</span>`;
+      btn.onclick = () => {
+        // Mutual exclusion for garage_1 vs garage_2 and sea_front vs sea_partial
+        if (selectedAmenities.has(a.id)) {
+          selectedAmenities.delete(a.id);
+        } else {
+          if (a.id === 'garage_1') selectedAmenities.delete('garage_2');
+          if (a.id === 'garage_2') selectedAmenities.delete('garage_1');
+          if (a.id === 'sea_front') selectedAmenities.delete('sea_partial');
+          if (a.id === 'sea_partial') selectedAmenities.delete('sea_front');
+          selectedAmenities.add(a.id);
+        }
+        // re-render states
+        Array.from(grid.children).forEach((el, i) => {
+          const item = AMENITIES[i];
+          const on = selectedAmenities.has(item.id);
+          el.classList.toggle('selected', on);
+          el.querySelector('.check-box').textContent = on ? '✓' : '';
+        });
+      };
+      grid.appendChild(btn);
+    });
+    wrap.appendChild(grid);
+    wrap.appendChild(makeBtn('Confirmar diferenciais e continuar →', '', () => advance(() => {
+      const u = ensureUnit(step.unitIdx, step.unitDef);
+      u.amenities = Array.from(selectedAmenities);
+    }), true));
+  }
+
+  else if (step.kind === 'note') {
+    wrap.innerHTML = '<div class="dock-hint">Opcional · escreva se quiser destacar algo</div>';
+    const ta = document.createElement('textarea');
+    ta.className = 'text-input';
+    ta.placeholder = step.unitDef.isBeira
+      ? 'Ex.: 2º andar com elevador, enxoval novo, fica a 30 metros da areia...'
+      : 'Ex.: Fica a 2 quadras da praia, perto do mercado, bem silencioso...';
+    ta.value = ensureUnit(step.unitIdx, step.unitDef).note || '';
+    wrap.appendChild(ta);
+
+    const row = document.createElement('div');
+    row.className = 'dock-row';
+    row.appendChild(makeBtn('Pular', '', () => advance(() => {
+      ensureUnit(step.unitIdx, step.unitDef).note = '';
+    })));
+    row.appendChild(makeBtn('Continuar →', '', () => advance(() => {
+      ensureUnit(step.unitIdx, step.unitDef).note = ta.value.trim();
+    }), true));
+    wrap.appendChild(row);
+  }
+
+  else if (step.id === 'strat_rev') {
+    wrap.innerHTML = '<div class="dock-hint">Pacote mínimo de Réveillon</div>';
+    const list = document.createElement('div');
+    list.className = 'option-list';
+    const opts = [
+      { id: '5n', t: '5 noites (mais flexível)', s: 'Ótimo para fechar rápido entrando agora em dezembro' },
+      { id: '7n', t: '7 noites (pacote tradicional)', s: 'Faturamento maior por reserva, padrão de muitos centrais' },
+      { id: 'mix', t: 'Mix inteligente: 1 apê com 5 noites e os outros com 7', s: 'Recomendado para testar a procura nos 3 imóveis' }
+    ];
+    opts.forEach(o => list.appendChild(makeBtn(o.t, o.s, () => advance(() => {
+      state.strategy.reveillonMin = o.id;
+      state.strategy.reveillonMinLabel = o.t;
+    }))));
+    wrap.appendChild(list);
+  }
+
+  else if (step.id === 'strat_priority') {
+    wrap.innerHTML = '<div class="dock-hint">Posicionamento de preço na estreia</div>';
+    const list = document.createElement('div');
+    list.className = 'option-list';
+    const opts = [
+      { id: 'fast', t: '🔥 Fechar rápido e conquistar avaliações 5★', s: 'Preços ~7% mais competitivos para encher a agenda logo' },
+      { id: 'balanced', t: '⚖️ Equilíbrio entre bom preço e boa ocupação', s: 'Recomendado · faixa central do mercado real' },
+      { id: 'premium', t: '💎 Priorizar diária mais alta', s: 'Preços ~7% acima da média, aproveitando a escassez de 96%' }
+    ];
+    opts.forEach(o => list.appendChild(makeBtn(o.t, o.s, () => advance(() => {
+      state.strategy.priority = o.id;
+      state.strategy.priorityLabel = o.t;
+    }))));
+    wrap.appendChild(list);
+  }
+
+  else if (step.id === 'strat_mgmt') {
+    wrap.innerHTML = '<div class="dock-hint">Administração dos apartamentos</div>';
+    const list = document.createElement('div');
+    list.className = 'option-list';
+    const opts = [
+      { id: 'self', t: '👨‍👩‍👧 Nós mesmos (família)', s: 'Sem taxa de coanfitrião — maior margem líquida' },
+      { id: 'cohost', t: '🏢 Coanfitrião ou imobiliária local (~18%)', s: 'Mais tranquilidade; mostro o líquido já descontando essa taxa' },
+      { id: 'undecided', t: '🤔 Ainda estamos decidindo', s: 'Vou mostrar o líquido direto da plataforma e avisar o impacto' }
+    ];
+    opts.forEach(o => list.appendChild(makeBtn(o.t, o.s, () => advance(() => {
+      state.strategy.management = o.id;
+      state.strategy.managementLabel = o.t;
+    }))));
+    wrap.appendChild(list);
+  }
+
+  else if (step.id === 'strat_plat') {
+    wrap.innerHTML = '<div class="dock-hint">Canais de divulgação</div>';
+    const list = document.createElement('div');
+    list.className = 'option-list';
+    const opts = [
+      { id: 'airbnb', t: 'Só Airbnb por enquanto', s: 'Mais simples para começar e evitar choque de calendário' },
+      { id: 'both', t: 'Airbnb + Booking.com', s: 'Mais visibilidade (principalmente para famílias e estrangeiros)' },
+      { id: 'all', t: 'Airbnb + Booking + aluguel direto (WhatsApp)', s: 'Máximo alcance e menor comissão nas reservas diretas' }
+    ];
+    opts.forEach(o => list.appendChild(makeBtn(o.t, o.s, () => advance(() => {
+      state.strategy.platforms = o.id;
+      state.strategy.platformsLabel = o.t;
+    }))));
+    wrap.appendChild(list);
+  }
+
+  else if (step.id === 'strat_clean') {
+    wrap.innerHTML = '<div class="dock-hint">Custo de limpeza + lavanderia por estadia</div>';
+    const list = document.createElement('div');
+    list.className = 'option-list';
+    const opts = [
+      { id: 220, t: 'Cerca de R$ 200 a R$ 220', s: 'Taxa enxuta, facilita estadias curtas de 2–3 noites' },
+      { id: 270, t: 'Cerca de R$ 250 a R$ 280', s: 'Padrão mais comum no Centro de Garopaba para 6 pessoas' },
+      { id: 330, t: 'Cerca de R$ 300 a R$ 350+', s: 'Ideal para apartamentos maiores de 3 quartos com enxoval completo' }
+    ];
+    opts.forEach(o => list.appendChild(makeBtn(o.t, o.s, () => advance(() => {
+      state.strategy.cleaning = o.id;
+      state.strategy.cleaningLabel = o.t;
+    }))));
+    wrap.appendChild(list);
+  }
+
+  else if (step.id === 'strat_final') {
+    wrap.innerHTML = '<div class="dock-hint">Espaço livre para suas dúvidas ou recado</div>';
+    const ta = document.createElement('textarea');
+    ta.className = 'text-input';
+    ta.placeholder = 'Ex.: Quero saber se vale a pena colocar roupa de cama, tenho dúvida sobre caução, ou já temos um valor mínimo em mente...';
+    ta.value = state.strategy.finalNote || '';
+    wrap.appendChild(ta);
+    wrap.appendChild(makeBtn('✨ Gerar minha tabela personalizada', '', () => advance(() => {
+      state.strategy.finalNote = ta.value.trim();
+    }), true));
+  }
+
+  dock.appendChild(wrap);
+}
+
+// ==================== PRICING ENGINE ====================
+function computeUnitPricing(u) {
+  // Baseline gross nightly rates (for 6 guests, 2q/2b good modern, balanced)
+  const base = u.isBeira
+    ? { rev: 2150, natal: 1500, jan: 1380, carn: 1620, sec: 1050, fer: 1080, med: 780, baixa: 560 }
+    : { rev: 1780, natal: 1240, jan: 1120, carn: 1340, sec: 860, fer: 900, med: 640, baixa: 460 };
+
+  let mod = 1.0;
+  // Rooms
+  if (u.rooms === '2q1b') mod -= 0.07;
+  if (u.rooms === '3q2b') mod += 0.11;
+  // Beds
+  if (u.beds === 'all_beds') mod += 0.03;
+  if (u.beds === 'sofa_bed') mod -= 0.04;
+  // Amenities
+  const ams = new Set(u.amenities || []);
+  AMENITIES.forEach(a => {
+    if (ams.has(a.id)) mod += (u.isBeira ? a.weightBeira : a.weightCentro);
+  });
+  if (!ams.has('garage_1') && !ams.has('garage_2')) mod -= 0.04;
+  if (!ams.has('ac_all')) mod -= 0.03;
+  // Priority
+  if (state.strategy.priority === 'fast') mod -= 0.07;
+  if (state.strategy.priority === 'premium') mod += 0.07;
+
+  // Reasonable market guardrail
+  mod = Math.max(0.82, Math.min(1.26, mod));
+
+  const calc = (v, step = 10) => roundNice(v * mod, step);
+
+  const rates = {
+    rev: calc(base.rev, 50),
+    natal: calc(base.natal, 20),
+    jan: calc(base.jan, 20),
+    carn: calc(base.carn, 20),
+    sec: calc(base.sec, 10),
+    fer: calc(base.fer, 10),
+    med: calc(base.med, 10),
+    baixa: calc(base.baixa, 10)
+  };
+
+  // Tier badge
+  let tier = 'Alto-Médio Padrão';
+  if (mod >= 1.13) tier = u.isBeira ? '🌟 Destaque Premium Beira-Mar' : '🌟 Destaque Premium Centro';
+  else if (mod <= 0.92) tier = '🔥 Posicionamento Competitivo';
+  else if (u.isBeira) tier = '🌊 Beira-Mar · Centro Histórico';
+
+  // Net multiplier (Airbnb 16% host fee; optional cohost 18% of host payout)
+  const afterAirbnb = 0.84;
+  const cohostFactor = state.strategy.management === 'cohost' ? 0.82 : 1.0;
+  const netFactor = afterAirbnb * cohostFactor;
+
+  // Conservative annual projection per single unit (~35% occupancy = 128 nights)
+  const summerGross =
+    6 * rates.rev +
+    4 * rates.natal +
+    20 * rates.jan +
+    5 * rates.carn +
+    17 * rates.sec;
+  const restGross =
+    10 * rates.fer +
+    32 * rates.med +
+    34 * rates.baixa;
+  const annualGross = summerGross + restGross;
+
+  return {
+    rates,
+    tier,
+    mod,
+    netFactor,
+    summerGross,
+    summerNet: summerGross * netFactor,
+    annualGross,
+    annualNet: annualGross * netFactor
+  };
+}
+
+// ==================== RENDER FINAL REPORT ====================
+function renderFinalReport() {
+  const area = document.getElementById('result-area');
+  const cohostActive = state.strategy.management === 'cohost';
+  const revNights = state.strategy.reveillonMin === '7n' ? 7 : 5;
+  const cleanFee = state.strategy.cleaning || 270;
+
+  let totalSummerGross = 0, totalSummerNet = 0, totalAnnualGross = 0, totalAnnualNet = 0;
+
+  const computedUnits = state.units.map(u => {
+    const res = computeUnitPricing(u);
+    totalSummerGross += res.summerGross * u.count;
+    totalSummerNet += res.summerNet * u.count;
+    totalAnnualGross += res.annualGross * u.count;
+    totalAnnualNet += res.annualNet * u.count;
+    return { u, res };
+  });
+
+  const netColTitle = cohostActive ? 'Líquido est. (pós-Airbnb + 18% gestão)' : 'Líquido est. (pós-Airbnb 16%)';
+
+  let unitsHtml = computedUnits.map(({ u, res }) => {
+    const r = res.rates;
+    const rows = [
+      { p: '🎆 Réveillon', sub: `Pacote ${revNights} noites (${fmtBRL(r.rev * revNights)})`, v: r.rev },
+      { p: '🎄 Natal', sub: '22/12 a 27/12 · mín. 4 noites', v: r.natal },
+      { p: '☀️ Janeiro (pico)', sub: '03/01 a 25/01 · mín. 3–5 noites', v: r.jan },
+      { p: '🎉 Carnaval 2027', sub: '05/02 a 10/02 · mín. 4–5 noites', v: r.carn },
+      { p: '🏖️ Verão secundário', sub: '1ª quinz. Dez, fim Jan, pós-Carnaval', v: r.sec },
+      { p: '📅 Feriados prolongados', sub: 'Páscoa, 12/Out, 15/Nov · mín. 3n', v: r.fer },
+      { p: '🌤️ Média temporada', sub: 'Mar, Abr, Out, Nov · mín. 2n', v: r.med },
+      { p: '🐋 Baixa temporada', sub: 'Mai–Set (FDS / Baleia-Franca)', v: r.baixa }
+    ];
+
+    const amLabels = (u.amenities || []).map(id => (AMENITIES.find(a => a.id === id) || {}).label).filter(Boolean);
+    const metaParts = [u.roomsLabel, u.bedsLabel, amLabels.slice(0, 4).join(', ')].filter(Boolean);
+
+    return `
+      <div class="unit-block">
+        <div class="unit-block-head">
+          <div class="unit-block-title">
+            <span>${escapeHtml(u.name)}</span>
+            <span class="tier-badge">${res.tier}</span>
+          </div>
+          <div class="unit-meta">${escapeHtml(metaParts.join(' · '))}${u.count === 2 ? ' · <strong>Valores por unidade</strong>' : ''}</div>
+        </div>
+        <table class="price-table">
+          <thead>
+            <tr>
+              <th>Período</th>
+              <th>Anunciado / noite</th>
+              <th>${netColTitle}</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map(row => `
+              <tr>
+                <td><strong>${row.p}</strong><span class="period-sub">${row.sub}</span></td>
+                <td class="price-gross">${fmtBRL(row.v)}</td>
+                <td class="price-net">${fmtBRL(row.v * res.netFactor)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }).join('');
+
+  // Dynamic tailored tips
+  const tips = [];
+  tips.push(`<strong>⚠️ Atenção ao desconto de 20% de "Novo Anúncio" no Airbnb:</strong> não deixe essa promoção ativa no Réveillon sem elevar antes a tarifa base — com 96% do Centro já esgotado, você não precisa queimar preço na virada.`);
+
+  if (state.beiraSame) {
+    const r0 = computedUnits[0].res.rates;
+    tips.push(`<strong>🧪 Teste inteligente nos 2 apês da Manoel Araújo 201:</strong> como são parecidos, você pode anunciar o 1º em <strong>${fmtBRL(roundNice(r0.rev * 0.94, 50))}</strong> (Réveillon) / <strong>${fmtBRL(roundNice(r0.jan * 0.94, 10))}</strong> (Jan) para fechar rápido e ganhar avaliações 5★, e o 2º em <strong>${fmtBRL(roundNice(r0.rev * 1.08, 50))}</strong> (Réveillon) / <strong>${fmtBRL(roundNice(r0.jan * 1.08, 10))}</strong> (Jan) para capturar o teto.`);
+  }
+
+  if (state.strategy.platforms === 'both' || state.strategy.platforms === 'all') {
+    tips.push(`<strong>🔄 Paridade Booking.com + Airbnb:</strong> ative sincronização de calendário entre as plataformas para evitar reserva duplicada. Se ativar o programa <strong>Genius (10%)</strong> no Booking, cadastre as diárias ~10% acima da tabela acima.`);
+  }
+
+  tips.push(`<strong>🧹 Taxa de limpeza sugerida:</strong> configure em <strong>${fmtBRL(cleanFee)} por estadia</strong>. E de maio a novembro, use preço base para <strong>até 4 hóspedes</strong> + adicional de R$ 80/noite por pessoa extra para atrair casais e famílias menores.`);
+
+  const missingGarage = state.units.some(u => !(u.amenities || []).includes('garage_1') && !(u.amenities || []).includes('garage_2'));
+  if (missingGarage) {
+    tips.push(`<strong>🚗 Observação sobre estacionamento:</strong> em unidade sem vaga própria, destaque no anúncio estacionamentos próximos ou facilidade de fazer tudo a pé no Centro Histórico — isso evita reclamações nas avaliações.`);
+  }
+
+  if (state.strategy.management === 'cohost') {
+    tips.push(`<strong>🏢 Margem com coanfitrião:</strong> os valores líquidos acima já descontam 16% do Airbnb + 18% de gestão. Lembre de alinhar se a comissão do gestor incide sobre o valor líquido (pós-Airbnb) e como fica o custo de limpeza/enxoval.`);
+  }
+
+  const waUrl = buildWhatsAppUrl(computedUnits, { totalSummerGross, totalSummerNet, totalAnnualGross, totalAnnualNet });
+
+  area.innerHTML = `
+    <div class="result-card">
+      <div class="result-header">
+        <h2>📋 Guia Personalizado dos 3 Apartamentos</h2>
+        <p>Calculado com base nas suas respostas e nos anúncios reais do Airbnb e Booking.com no Centro de Garopaba.</p>
+      </div>
+
+      ${unitsHtml}
+
+      <div class="revenue-box">
+        <div class="revenue-title">💰 Estimativa Conservadora — Os 3 Apartamentos Juntos (~35% de ocupação/ano)</div>
+        <div class="rev-grid">
+          <div class="rev-stat">
+            <div class="rev-stat-label">Só no Verão (Dez–Fev · ~52n cada)</div>
+            <div class="rev-stat-val">${fmtBRL(totalSummerGross)}</div>
+            <div class="rev-stat-sub">Líquido est.: ${fmtBRL(totalSummerNet)}</div>
+          </div>
+          <div class="rev-stat">
+            <div class="rev-stat-label">Ano Inteiro (~128 noites cada)</div>
+            <div class="rev-stat-val">${fmtBRL(totalAnnualGross)}</div>
+            <div class="rev-stat-sub">Líquido est.: ${fmtBRL(totalAnnualNet)}</div>
+          </div>
+        </div>
+        <p style="font-size:11.5px; color:#2B5B4A; margin-top:8px;">
+          * Valores líquidos pós-comissão da plataforma${cohostActive ? ' e coanfitrião (18%)' : ''}, antes de condomínio, luz, internet, manutenção e IR.
+        </p>
+      </div>
+
+      <h3 style="font-size:16px; color:var(--primary-dark); margin-bottom:10px;">📌 Recomendações Sob Medida para Vocês</h3>
+      <div class="tip-list">
+        ${tips.map(t => `<div class="tip-item">${t}</div>`).join('')}
+      </div>
+
+      <div class="cta-stack">
+        <a class="btn-wa" href="${waUrl}" target="_blank" rel="noopener">
+          💬 Enviar respostas e tabela pelo WhatsApp
+        </a>
+        <div class="btn-secondary-row">
+          <button class="btn-outline" onclick="copySummary()">📋 Copiar resumo</button>
+          <button class="btn-outline" onclick="window.print()">🖨️ Salvar / Imprimir</button>
+        </div>
+        <button class="btn-outline" style="width:100%;" onclick="goBack()">← Voltar e ajustar alguma resposta</button>
+      </div>
+    </div>
+  `;
+
+  window.__lastSummaryText = buildSummaryText(computedUnits, { totalSummerGross, totalSummerNet, totalAnnualGross, totalAnnualNet });
+}
+
+function buildSummaryText(computedUnits, totals) {
+  const lines = [];
+  lines.push('🌊 *RESPOSTAS E PREÇOS — APARTAMENTOS GAROPABA*');
+  lines.push('');
+
+  computedUnits.forEach(({ u, res }) => {
+    const r = res.rates;
+    const ams = (u.amenities || []).map(id => (AMENITIES.find(a => a.id === id) || {}).label).filter(Boolean);
+    lines.push(`🏠 *${u.name}*`);
+    lines.push(`• Configuração: ${u.roomsLabel} | ${u.bedsLabel}`);
+    lines.push(`• Diferenciais: ${ams.length ? ams.join(', ') : 'Nenhum extra marcado'}`);
+    if (u.note) lines.push(`• Obs.: ${u.note}`);
+    lines.push(`• Diárias sugeridas (bruto Airbnb):`);
+    lines.push(`  - Réveillon: ${fmtBRL(r.rev)}/noite`);
+    lines.push(`  - Natal: ${fmtBRL(r.natal)}/noite`);
+    lines.push(`  - Janeiro: ${fmtBRL(r.jan)}/noite`);
+    lines.push(`  - Carnaval: ${fmtBRL(r.carn)}/noite`);
+    lines.push(`  - Feriados: ${fmtBRL(r.fer)}/noite`);
+    lines.push(`  - Média temp.: ${fmtBRL(r.med)}/noite`);
+    lines.push(`  - Baixa temp.: ${fmtBRL(r.baixa)}/noite`);
+    lines.push('');
+  });
+
+  lines.push('⚙️ *PREFERÊNCIAS & OPERAÇÃO*');
+  lines.push(`• Mínimo Réveillon: ${state.strategy.reveillonMinLabel}`);
+  lines.push(`• Objetivo: ${state.strategy.priorityLabel}`);
+  lines.push(`• Gestão: ${state.strategy.managementLabel}`);
+  lines.push(`• Canais: ${state.strategy.platformsLabel}`);
+  lines.push(`• Taxa de limpeza: ${state.strategy.cleaningLabel}`);
+  if (state.strategy.finalNote) {
+    lines.push('');
+    lines.push(`💬 *Dúvidas / Recado:*`);
+    lines.push(state.strategy.finalNote);
+  }
+  lines.push('');
+  lines.push(`💰 *Projeção estimada (3 apês):*`);
+  lines.push(`• Verão (Dez–Fev): ${fmtBRL(totals.totalSummerGross)} bruto (~${fmtBRL(totals.totalSummerNet)} líquido)`);
+  lines.push(`• Ano inteiro (~35% ocup.): ${fmtBRL(totals.totalAnnualGross)} bruto (~${fmtBRL(totals.totalAnnualNet)} líquido)`);
+
+  return lines.join('\n');
+}
+
+function buildWhatsAppUrl(computedUnits, totals) {
+  const text = buildSummaryText(computedUnits, totals);
+  const params = new URLSearchParams(window.location.search);
+  const phone = (params.get('wa') || '').replace(/\D/g, '');
+  const base = phone ? `https://wa.me/${phone}` : 'https://wa.me/';
+  return `${base}?text=${encodeURIComponent(text)}`;
+}
+
+function copySummary() {
+  const txt = window.__lastSummaryText || '';
+  if (!txt) return;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => showToast('Resumo copiado! Agora é só colar no WhatsApp.'));
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = txt;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+    showToast('Resumo copiado!');
+  }
+}
+
+// ==================== TAB 2: SIMULATOR & COMPS ====================
+function updateSimulator() {
+  const rate = Number(document.getElementById('sim-rate').value);
+  const nights = Number(document.getElementById('sim-nights').value);
+  const platFee = Number(document.getElementById('sim-platform').value);
+  const cohostFee = Number(document.getElementById('sim-cohost').value);
+
+  const totalGuest = rate * nights;
+  const afterPlat = totalGuest * (1 - platFee);
+  const netTotal = afterPlat * (1 - cohostFee);
+  const totalFees = totalGuest - netTotal;
+  const netPerNight = netTotal / nights;
+
+  document.getElementById('sim-rate-label').textContent = fmtBRL(rate);
+  document.getElementById('sim-nights-label').textContent = `${nights} noites`;
+  document.getElementById('sim-total-guest').textContent = fmtBRL(totalGuest);
+  document.getElementById('sim-fees').textContent = '- ' + fmtBRL(totalFees);
+  document.getElementById('sim-net-total').textContent = fmtBRL(netTotal);
+  document.getElementById('sim-net-night').textContent = fmtBRL(netPerNight) + '/noite';
+}
+
+function renderComps(periodKey, btnEl) {
+  if (btnEl) {
+    document.querySelectorAll('#comp-pills .filter-pill').forEach(p => p.classList.remove('active'));
+    btnEl.classList.add('active');
+  }
+  const list = document.getElementById('comp-list');
+  const items = COMPS_DATA[periodKey] || [];
+  list.innerHTML = items.map(it => `
+    <div class="comp-card">
+      <div class="comp-info">
+        <h4><span class="plat-badge ${it.plat === 'Airbnb' ? 'plat-airbnb' : 'plat-booking'}">${it.plat}</span>${escapeHtml(it.name)}</h4>
+        <div class="comp-meta">${escapeHtml(it.meta)}</div>
+      </div>
+      <div class="comp-price">
+        <strong>${fmtBRL(it.price)}</strong>
+        <span>/noite · ${escapeHtml(it.total)}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ==================== INIT ====================
+(function init() {
+  loadState();
+  renderEntireTranscript(false);
+  updateSimulator();
+  renderComps('reveillon');
+})();
+</script>
+</body>
+</html>
